@@ -2,4 +2,4 @@
 
 * [Home][home]
 
-[home]: https://github.com/comet-ml/wiki/Home
+[home]: https://github.com/comet-ml/kangas/wiki/Home
