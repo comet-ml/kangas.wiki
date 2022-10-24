@@ -61,7 +61,7 @@ operator to access values:
 or nested values:
 
 ```
-{"Image"}.overlay.labels.contains("dog")
+{"Image"}.labels.contains("dog")
 ```
 
 See below for more information on `contains()` and other string and JSON
