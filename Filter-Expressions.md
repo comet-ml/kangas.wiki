@@ -91,7 +91,7 @@ Python if/else expression
 You can use Python's if/else expression to return one
 value or another.
 
-```
+```python
 ("low" if {"loss"} < 0.5 else "high") == "low"
 ```
 
