@@ -1,14 +1,10 @@
-# kangas.datatypes.datagrid
-
-<a id="kangas.datatypes.datagrid.DataGrid"></a>
-
-## DataGrid Objects
+## DataGrid 
 
 ```python
 class DataGrid(object)
 ```
 
-DataGrid instances have the following atrributes:
+DataGrid instances have the following attributes:
 
 * columns - a list of column names, or a dict of column names
     mapped to column types
