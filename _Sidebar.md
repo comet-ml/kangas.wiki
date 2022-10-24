@@ -10,4 +10,4 @@
 [datagrid]: https://github.com/comet-ml/kangas/wiki/DataGrid
 [image]: https://github.com/comet-ml/kangas/wiki/Image
 [kangas]: https://github.com/comet-ml/kangas/wiki/kangas
-[filter]: https://github.com/comet-ml/kangas/wiki/Filter_Expressions
+[filter]: https://github.com/comet-ml/kangas/wiki/Filter-Expressions
