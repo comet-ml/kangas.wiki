@@ -1,7 +1,7 @@
 # Table of Contents
 
 * [Home][home]
-  * User Guide
+  * User Guides
     * [Reading data] - examples of importing data
     * [Constructing DataGrids] - building a DataGrid from scratch
   * Kangas Python API
