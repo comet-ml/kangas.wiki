@@ -3,6 +3,7 @@
 * [Home][home]
   * User Guide
     * [Reading data] - examples of importing data
+    * [Constructing DataGrids] - building a DataGrid from scratch
   * Kangas Python API
     * [kangas][kangas] - top-level functions
     * [DataGrid][datagrid] - DataGrid class and methods
@@ -16,3 +17,4 @@
 [kangas]: https://github.com/comet-ml/kangas/wiki/kangas
 [filter]: https://github.com/comet-ml/kangas/wiki/Filter-Expressions
 [Reading data]: https://github.com/comet-ml/kangas/wiki/Reading-data.md
+[Constructing DataGrids]: https://github.com/comet-ml/kangas/wiki/Constructing-DataGrids.md
