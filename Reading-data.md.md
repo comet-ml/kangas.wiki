@@ -30,7 +30,7 @@ dg = kg.DataGrid(dataset)
 
 Grouping on `labels` in the Kangas UI:
 
-![HuggingFace Dataset](https://github.com/comet-ml/kangas/imgs/huggingface-dataset.png)
+![HuggingFace Dataset](https://github.com/comet-ml/kangas/blob/main/imgs/huggingface-dataset.png)
 
 For more information on HuggingFace's datasets, see: https://huggingface.co/datasets
 
