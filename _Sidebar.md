@@ -7,7 +7,8 @@
     * [kangas][kangas] - top-level functions
     * [DataGrid][datagrid] - DataGrid class and methods
     * [Image][image] - Image class and methods
-  * [Filter expressions][filter] - Filter syntax for UI
+  * User Interface
+    * [Filter expressions][filter] - Filter syntax for UI
 
 [home]: https://github.com/comet-ml/kangas/wiki/Home
 [datagrid]: https://github.com/comet-ml/kangas/wiki/DataGrid
