@@ -14,6 +14,7 @@
     * [Image][image] - Image methods
   * User Interface
     * [Filter expressions][filter] - filter syntax
+  * [FAQ] - Frequently Asked Questions
 
 [home]: https://github.com/comet-ml/kangas/wiki/Home
 [datagrid]: https://github.com/comet-ml/kangas/wiki/DataGrid
