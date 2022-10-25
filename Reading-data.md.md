@@ -1,0 +1,44 @@
+For the following code examples, it is assumed that Kangas has been imported as follows:
+
+```python
+import kangas as kg
+```
+
+## DataFrame
+
+Kangas can read Pandas DataFrame object directly.
+
+```python
+import pandas as pd
+
+df = pd.DataFrame(...)
+dg = kg.read_dataframe(df)
+```
+
+## CSV Files
+
+Kangas can read directly from CSV files. This is a more nuanced process than Pandas CSV reading as it preserves 
+floats, integers, and dates automatically. Kangas also supports a dictionary of `converters`.
+
+```python
+dg = kg.read_csv("samples.csv")
+```
+
+For more options on reading CSV files, see [DataGrid.read_csv()][https://github.com/comet-ml/kangas/wiki/DataGrid#read_csv]
+
+See also:
+* [DataGrid.to_csv()][https://github.com/comet-ml/kangas/wiki/DataGrid#to_csv]
+
+## JSON line files
+
+Kangas can read JSON line files as described here: https://jsonlines.org/ 
+
+A "JSON line file" is basically JSON objects, one per line. These are useful as you can
+process one line at a time, rather than needing to ready the entire file into memory
+before deserializing it.
+
+```python
+dg = kg.read_json("json_line_file.json")
+```
+
+For more options on reading JSON line files, see [DataGrid.read_json()][https://github.com/comet-ml/kangas/wiki/DataGrid#read_json]
