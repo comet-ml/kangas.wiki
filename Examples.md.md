@@ -5,5 +5,5 @@
 
 ## Notebooks
 
-1. [DataGrid-Getting%20Started](https://github.com/comet-ml/kangas/blob/main/notebooks/DataGrid-Getting%20Started.ipynb)
-2. [Integrations](https://github.com/comet-ml/kangas/blob/main/notebooks/Integrations.ipynb)
+1. [DataGrid-Getting Started](https://github.com/comet-ml/kangas/blob/main/notebooks/DataGrid-Getting%20Started.ipynb) - cell-by-cell exploration of creating a DataGrid
+2. [Integrations](https://github.com/comet-ml/kangas/blob/main/notebooks/Integrations.ipynb) - example snippets including reading from CSV files, DataFrames, and HuggingFace datasets
