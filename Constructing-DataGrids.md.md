@@ -49,6 +49,27 @@ dg.extend([
 ```
 Note that for DataGrid's on disk (after `DataGrid.save()`) you are restricted to using `DataGrid.extend()` as this is such an expensive procedure.
 
+## Appending columns
+
+Before saving your DataGrid, you may add additional columns:
+
+```python
+dg.append_column("column name", [row1_value, row2_value, row3_value, ...])
+```
+or:
+
+```python
+dg.append_columns(
+    ["column 1 name", "column 2 name"], 
+    [
+        [row1_value1, row1_value1, row1_value1, ...],
+        [row2_value1, row2_value2, row2_value3, ...],
+    ]
+)
+```
+
+Note that the number of row values must exactly match the number of rows in the DataGrid.
+
 For additional information see:
 * [DataGrid.append()](https://github.com/comet-ml/kangas/wiki/DataGrid#append)
 * [DataGrid.extend()](https://github.com/comet-ml/kangas/wiki/DataGrid#extend)
