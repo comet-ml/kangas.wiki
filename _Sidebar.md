@@ -5,6 +5,7 @@
     * [Reading data] - importing data
     * [Constructing DataGrids] - building from scratch
     * [Exploring data] - exploration and analysis
+    * [Examples] - scripts and notebooks
   * Kangas Python API
     * [kangas][kangas] - top-level functions
     * [DataGrid][datagrid] - DataGrid methods
