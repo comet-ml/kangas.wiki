@@ -48,6 +48,27 @@ For more options on reading CSV files, see [DataGrid.read_csv()](https://github.
 See also:
 * [DataGrid.to_csv()](https://github.com/comet-ml/kangas/wiki/DataGrid#to_csv)
 
+## Kaggle datasets
+
+This example uses the dataset from: https://www.kaggle.com/c/dog-breed-identification
+
+Here, we use one DataGrid to read the CSV file, and then construct another that contains the
+breed and image.
+
+```python
+dg = kg.read_csv("labels.csv")
+dogs = kg.DataGrid(
+    name="Dog Breeds",
+    columns=["Breed", "Image"],
+)
+for row in dg.to_dicts():
+    dogs.append([row["breed"], kg.Image("train/" + row["id"] + ".jpg")])
+```
+
+Grouping on "breed" in the Kangas UI gives:
+
+![Kaggle Dataset](https://github.com/comet-ml/kangas/blob/main/imgs/dog-breed-identification.png)
+
 ## JSON line files
 
 Kangas can read JSON line files as described here: https://jsonlines.org/ 
