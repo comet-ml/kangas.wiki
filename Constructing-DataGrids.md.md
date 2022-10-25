@@ -72,6 +72,17 @@ dg.append_columns(
 
 Note that the number of row values must exactly match the number of rows in the DataGrid.
 
+## Removing rows
+
+After reading or constructing, you can remove rows using the `DataGrid.pop(INDEX)` method:
+
+```python
+dg.pop(0)
+```
+
+The `INDEX` is a zero-based integer.
+
 For additional information see:
 * [DataGrid.append()](https://github.com/comet-ml/kangas/wiki/DataGrid#append)
 * [DataGrid.extend()](https://github.com/comet-ml/kangas/wiki/DataGrid#extend)
+* [DataGrid.pop()](https://github.com/comet-ml/kangas/wiki/DataGrid#pop)
