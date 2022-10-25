@@ -2,14 +2,15 @@
 
 * [Home][home]
   * User Guides
-    * [Reading data] - examples of importing data
-    * [Constructing DataGrids] - building a DataGrid from scratch
+    * [Reading data] - importing data
+    * [Constructing DataGrids] - building from scratch
+    * [Exploring data] - exploration and analysis
   * Kangas Python API
     * [kangas][kangas] - top-level functions
-    * [DataGrid][datagrid] - DataGrid class and methods
-    * [Image][image] - Image class and methods
+    * [DataGrid][datagrid] - DataGrid methods
+    * [Image][image] - Image methods
   * User Interface
-    * [Filter expressions][filter] - Filter syntax for UI
+    * [Filter expressions][filter] - filter syntax
 
 [home]: https://github.com/comet-ml/kangas/wiki/Home
 [datagrid]: https://github.com/comet-ml/kangas/wiki/DataGrid
@@ -18,3 +19,4 @@
 [filter]: https://github.com/comet-ml/kangas/wiki/Filter-Expressions
 [Reading data]: https://github.com/comet-ml/kangas/wiki/Reading-data.md
 [Constructing DataGrids]: https://github.com/comet-ml/kangas/wiki/Constructing-DataGrids.md
+[Exploring data]: https://github.com/comet-ml/kangas/wiki/Exploring-data.md
