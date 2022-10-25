@@ -14,7 +14,7 @@
     * [Image][image] - Image methods
   * User Interface
     * [Filter expressions][filter] - filter syntax
-  * [FAQ] - Frequently Asked Questions
+  * [FAQ][FAQ] - Frequently Asked Questions
 
 [home]: https://github.com/comet-ml/kangas/wiki/Home
 [datagrid]: https://github.com/comet-ml/kangas/wiki/DataGrid
@@ -27,4 +27,4 @@
 [Examples]: https://github.com/comet-ml/kangas/wiki/Examples.md
 [Kangas CLI]: https://github.com/comet-ml/kangas/wiki/Kangas-CLI.md
 [Installation]: https://github.com/comet-ml/kangas/wiki/Installation.md
-[FAQ] - https://github.com/comet-ml/kangas/wiki/FAQ.md
+[FAQ]: https://github.com/comet-ml/kangas/wiki/FAQ.md
