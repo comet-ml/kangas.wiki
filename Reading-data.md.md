@@ -15,6 +15,12 @@ df = pd.DataFrame(...)
 dg = kg.read_dataframe(df)
 ```
 
+Likewise, you can easily create a DataFrame from a DataGrid:
+
+```python
+df = dg.to_dataframe()
+```
+
 ## HuggingFace's datasets
 
 HuggingFace's datasets can be loaded into DataGrid directly because they use
