@@ -15,6 +15,25 @@ df = pd.DataFrame(...)
 dg = kg.read_dataframe(df)
 ```
 
+## HuggingFace's datasets
+
+HuggingFace's datasets can be loaded into DataGrid directly because they use
+rows of dictionaries, and images are represented by PIL images. DataGrid will
+automatically convert PIL images into a [Kangas Image][https://github.com/comet-ml/kangas/wiki/Image#image].
+
+```python
+from datasets import load_dataset
+
+dataset = load_dataset("beans", split="train")
+dg = kg.DataGrid(dataset)
+```
+
+Grouping on `labels` in the Kangas UI:
+
+![HuggingFace Dataset](https://github.com/comet-ml/kangas/imgs/huggingface-dataset.png)
+
+For more information on HuggingFace's datasets, see: https://huggingface.co/datasets
+
 ## CSV Files
 
 Kangas can read directly from CSV files. This is a more nuanced process than Pandas CSV reading as it preserves 
