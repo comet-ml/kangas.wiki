@@ -47,7 +47,10 @@ floats, integers, and dates automatically. Kangas also supports a dictionary of 
 
 ```python
 dg = kg.read_csv("samples.csv")
+dg = kg.read_csv("https://company.com/samples.csv")
+dg = kg.read_csv("https://company.com/samples.csv.zip")
 ```
+You can also read from a URL, and if the file is in an archived format ("zip", "tgz", etc.) then it will download, unarchive, and load it.
 
 For more options on reading CSV files, see [DataGrid.read_csv()](https://github.com/comet-ml/kangas/wiki/DataGrid#read_csv)
 
@@ -75,6 +78,9 @@ Grouping on "breed" in the Kangas UI gives:
 
 ![Kaggle Dataset](https://github.com/comet-ml/kangas/blob/main/imgs/dog-breed-identification.png)
 
+You can also read a CSV from a URL, and if the file is in an archived format ("zip", "tgz", etc.) then it will download, unarchive, and load it.
+
+
 ## JSON line files
 
 Kangas can read JSON line files as described here: https://jsonlines.org/ 
@@ -86,5 +92,7 @@ before deserializing it.
 ```python
 dg = kg.read_json("json_line_file.json")
 ```
+
+You can also read a JSON line file from a URL, and if the file is in an archived format ("zip", "tgz", etc.) then it will download, unarchive, and load it.
 
 For more options on reading JSON line files, see [DataGrid.read_json()](https://github.com/comet-ml/kangas/wiki/DataGrid#read_json)
