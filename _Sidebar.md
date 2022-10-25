@@ -21,3 +21,4 @@
 [Reading data]: https://github.com/comet-ml/kangas/wiki/Reading-data.md
 [Constructing DataGrids]: https://github.com/comet-ml/kangas/wiki/Constructing-DataGrids.md
 [Exploring data]: https://github.com/comet-ml/kangas/wiki/Exploring-data.md
+[Examples]: https://github.com/comet-ml/kangas/wiki/Examples.md
