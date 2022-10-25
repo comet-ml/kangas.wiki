@@ -4,10 +4,10 @@ For the following examples, `dg` is assumed to be a Kangas DataGrid.
 import kangas as kg
 
 dg = kg.DataGrid(name="A Meaningful Name", ...)
-
-Make sure you give the DataGrid a name. Otherwise, it will be saved in your temporary directory.
-
 ```
+
+Make sure you call `dg.save()` when you are done constructing your DataGrid. And make sure you give the DataGrid a name. Otherwise, it will be saved in your temporary directory.
+
 ## Overview
 
 You can imagine Kangas DataGrid's operating as a list of lists, or a list of dicts. 
