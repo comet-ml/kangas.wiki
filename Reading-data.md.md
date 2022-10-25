@@ -19,7 +19,7 @@ dg = kg.read_dataframe(df)
 
 HuggingFace's datasets can be loaded into DataGrid directly because they use
 rows of dictionaries, and images are represented by PIL images. DataGrid will
-automatically convert PIL images into a [Kangas Image][https://github.com/comet-ml/kangas/wiki/Image#image].
+automatically convert PIL images into a [Kangas Image](https://github.com/comet-ml/kangas/wiki/Image#image).
 
 ```python
 from datasets import load_dataset
@@ -43,10 +43,10 @@ floats, integers, and dates automatically. Kangas also supports a dictionary of 
 dg = kg.read_csv("samples.csv")
 ```
 
-For more options on reading CSV files, see [DataGrid.read_csv()][https://github.com/comet-ml/kangas/wiki/DataGrid#read_csv]
+For more options on reading CSV files, see [DataGrid.read_csv()](https://github.com/comet-ml/kangas/wiki/DataGrid#read_csv)
 
 See also:
-* [DataGrid.to_csv()][https://github.com/comet-ml/kangas/wiki/DataGrid#to_csv]
+* [DataGrid.to_csv()](https://github.com/comet-ml/kangas/wiki/DataGrid#to_csv)
 
 ## JSON line files
 
@@ -60,4 +60,4 @@ before deserializing it.
 dg = kg.read_json("json_line_file.json")
 ```
 
-For more options on reading JSON line files, see [DataGrid.read_json()][https://github.com/comet-ml/kangas/wiki/DataGrid#read_json]
+For more options on reading JSON line files, see [DataGrid.read_json()](https://github.com/comet-ml/kangas/wiki/DataGrid#read_json)
