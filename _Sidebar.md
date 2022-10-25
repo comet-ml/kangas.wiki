@@ -27,3 +27,4 @@
 [Examples]: https://github.com/comet-ml/kangas/wiki/Examples.md
 [Kangas CLI]: https://github.com/comet-ml/kangas/wiki/Kangas-CLI.md
 [Installation]: https://github.com/comet-ml/kangas/wiki/Installation.md
+[FAQ] - https://github.com/comet-ml/kangas/wiki/FAQ.md
