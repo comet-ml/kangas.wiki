@@ -6,7 +6,7 @@ import kangas as kg
 
 ## DataFrame
 
-Kangas can read Pandas DataFrame object directly.
+Kangas can read Pandas a DataFrame object directly.
 
 ```python
 import pandas as pd
