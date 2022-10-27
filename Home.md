@@ -25,15 +25,6 @@ import kangas as kg
 
 # Load an existing DataGrid
 dg = kg.read_datagrid("https://github.com/caleb-kaiser/kangas_examples/raw/master/coco-500.datagrid")
-
-# Build a DataGrid from a CSV
-dg = kg.read_csv("/path/to/your.csv")
-
-# Build a DataGrid from a Pandas DataFrame
-dg = kg.read_dataframe(your_dataframe)
-
-# Construct a DataGrid manually
-dg = kg.DataGrid(name="Example 1", columns=["Category", "Loss", "Fitness", "Timestamp"])
 ```
 After your DataGrid is initialized, you can render it within the Kangas Viewer directly from Python:
 
