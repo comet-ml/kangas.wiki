@@ -51,6 +51,49 @@ dg.extend([
 ```
 Note that for DataGrid's on disk (after `DataGrid.save()`) you are restricted to using `DataGrid.extend()` as this is such an expensive procedure.
 
+## Using Images
+
+You can store images in a DataGrid by using the [Image()](https://github.com/comet-ml/kangas/wiki/Image#image) class or a Python Imaging Library (PIL) image.
+
+The `Image()` class can take a variety of formats, including:
+
+* a filename (including zip and tgz formats)
+* a URL (including zip and tgz formats)
+* a list or numpy array
+* a TensorFlow tensor
+* a PyTorch tensor
+* a PIL Image
+* a file-like object
+
+In addition, you can provide additional arguments, including:
+
+* format
+* scale
+* shape
+* colormap
+* minmax
+* channels
+
+See [Image()](https://github.com/comet-ml/kangas/wiki/Image#image) for more information.
+
+### Image Metadata
+
+When you create an image, you may also pass in a dictionary of items as `metadata`. Metadata can be nested, given that the values eventually are JSON-encodable values (numbers, strings, None, etc.).
+
+* name - used to title the image in the UI
+
+The following are automatically logged as metadata:
+
+* filename - fallback title for the UI, if a name is not given
+* assetId - fallback title for the UI, if a filename is not given
+
+Annotations for image (bounding boxes, regions, etc.) are also stored in an image's metadata. For more information, see: 
+
+* [Image.add_regions()](https://github.com/comet-ml/kangas/wiki/Image#add_regions)
+* [Image.add_bounding_boxes()](https://github.com/comet-ml/kangas/wiki/Image#add_bounding_boxes)
+
+An image's metadata can be viewed in the image's expanded dialog in the UI.
+
 ## Appending columns
 
 Before saving your DataGrid, you may add additional columns:
