@@ -99,7 +99,7 @@ For more options on reading JSON line files, see [DataGrid.read_json()](https://
 
 ## Converters
 
-Each of the `read_` methods also takes a parameter named `converters`. This is a dictionary where the key is a column name, and the value is a function of one argument. The function should take the raw value, and returns the converted values.
+Each of the `read_` methods, and the `DataGrid` constructor itself, also takes a parameter named `converters`. This is a dictionary where the key is a column name, and the value is a function of one argument. The function should take the column's raw value, and returns the converted value.
 
 In addition, you can also use a dictionary with the key "row". This special form takes the entire row as a dictionary. You can alter one column based on the values of another. For example:
 
@@ -120,3 +120,5 @@ def huggingface_annotations(row):
 
 dg = DataGrid(data, converters={"row": huggingface_annotations})
 ```
+
+This example will read the contents of the "objects" JSON column, and add the data as bounding boxes to an "image" column.
