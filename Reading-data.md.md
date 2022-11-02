@@ -96,3 +96,27 @@ dg = kg.read_json("json_line_file.json")
 You can also read a JSON line file from a URL, and if the file is in an archived format ("zip", "tgz", etc.) then it will download, unarchive, and load it.
 
 For more options on reading JSON line files, see [DataGrid.read_json()](https://github.com/comet-ml/kangas/wiki/DataGrid#read_json)
+
+## Converters
+
+Each of the `read_` methods also takes a parameter named `converters`. This is a dictionary where the key is a column name, and the value is a function of one argument. The function should take the raw value, and returns the converted values.
+
+In addition, you can also use a dictionary with the key "row". This special form takes the entire row as a dictionary. You can alter one column based on the values of another. For example:
+
+```python
+def huggingface_annotations(row):
+    cppe_labels = ["Coverall", "FaceShield", "Gloves", "Goggles", "Mask"]
+    if "image" in row and "objects" in row:
+        # cppe
+        if isinstance(row["image"], Image) and isinstance(row["objects"], dict):
+            if ("bbox" in row["objects"]) and ("category" in row["objects"]):
+                boxes = row["objects"]["bbox"]
+                labels = row["objects"]["category"]
+                for box, label in zip(boxes, labels):
+                    x, y, w, h = box
+                    row["image"].add_bounding_boxes(
+                        cppe_labels[label], [[x, y], [x + w, y + h]]
+                    )
+
+dg = DataGrid(data, converters={"row": huggingface_annotations})
+```
