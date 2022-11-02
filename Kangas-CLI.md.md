@@ -13,6 +13,20 @@ kangas server
 kangas server filename.datagrid
 ```
 
+In addition, you can use a URL (in a supported archive format) that is a datagrid, CSV, or HuggingFace dataset name. Examples:
+
+```
+kangas server https://github.com/dsblank/examples/raw/main/mnist-60000-after-5-epochs.datagrid.zip
+kangas server https://github.com/caleb-kaiser/kangas_examples/raw/master/coco-500.datagrid
+kangas server https://github.com/WillKoehrsen/Hands-On-Machine-Learning/raw/master/handson-ml-master/datasets/housing/housing.csv
+```
+
+And also using a HuggingFace dataset:
+
+```
+kangas server cppe-5 --split test
+```
+
 Full description of server options:
 
 ```
