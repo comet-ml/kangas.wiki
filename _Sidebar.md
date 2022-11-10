@@ -15,6 +15,9 @@
   * User Interface
     * [Filter expressions][filter] - filter syntax
   * [FAQ][FAQ] - Frequently Asked Questions
+  * Under the Hood
+    * [Security][security] - issues related to security
+    * [Development][development] - setting up a development environment
 
 [home]: https://github.com/comet-ml/kangas/wiki/Home
 [datagrid]: https://github.com/comet-ml/kangas/wiki/DataGrid
@@ -28,3 +31,5 @@
 [Kangas CLI]: https://github.com/comet-ml/kangas/wiki/Kangas-CLI.md
 [Installation]: https://github.com/comet-ml/kangas/wiki/Installation.md
 [FAQ]: https://github.com/comet-ml/kangas/wiki/FAQ.md
+[security]: https://github.com/comet-ml/kangas/wiki/Security.md
+[development]: https://github.com/comet-ml/kangas/wiki/Development.md
