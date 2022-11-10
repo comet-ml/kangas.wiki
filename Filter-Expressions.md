@@ -63,6 +63,21 @@ or nested values:
 ```python
 {"Image"}.labels.contains("dog")
 ```
+The dotted-name path following a column of JSON data deviates from Python semantics. In addition, the path can only be use for nested dictionaries. If the JSON has a list, then you will not be able to use the dotted-name syntax. However, you can use Python's list comprehension, like these examples:
+
+1. `any([x["label"] == 'dog' for x in {"Image"}.overlays])` - images with dogs
+2. `all([x["label"] == 'person' for x in {"Image"}.overlays])` - images with only people (no other labels)
+3. `any([x["label"] in ["car", "bicycle"] for x in {"Image"}.overlays])` - images with cars or bicycles
+4. `any([x["label"] == "cat" or x["label"] == "dog" for x in {"Image"}.overlays])` - images with dogs or cats
+5. `any([x["label"] == "cat" for x in {"Image"}.overlays]) and any([x["label"] == "dog" for x in {"Image"}.overlays])` - images with dogs and cats
+6. `any([x["score"] > 0.999 for x in {"Image"}.overlays])` - images with an annotation score greater than 0.999
+
+List comprehension also deviates slightly from standard Python semantics:
+
+* `[item for item in LIST]` - same as Python (item is each element in the list)
+* `[item for item in DICT]` - item is the DICT
+
+Note that you will need to wrap the list comprehension in either `any()` or `all()`. You can also use `flatten()` around nested list comprehensions.
 
 See below for more information on `contains()` and other string and JSON
 methods.
