@@ -2,6 +2,7 @@
 
 1. [coco_script.py](https://github.com/comet-ml/kangas/blob/main/examples/coco_script.py) - construct images with annotations from the COCO dataset collection
 2. [mnist_script.py](https://github.com/comet-ml/kangas/blob/main/examples/mnist_script.py) - train a tensorflow network to recognize the MNIST digit dataset, collecting data while training
+3. [Hugging Face Object Detection with Kangas](https://github.com/comet-ml/kangas/tree/main/examples/hugging_face/object_detection)
 
 ## Notebooks
 
