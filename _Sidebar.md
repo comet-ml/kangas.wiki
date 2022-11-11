@@ -24,11 +24,11 @@
 [image]: https://github.com/comet-ml/kangas/wiki/Image
 [kangas]: https://github.com/comet-ml/kangas/wiki/kangas
 [filter]: https://github.com/comet-ml/kangas/wiki/Filter-Expressions
-[Reading data]: https://github.com/comet-ml/kangas/wiki/Reading-data.md
-[Constructing DataGrids]: https://github.com/comet-ml/kangas/wiki/Constructing-DataGrids.md
-[Exploring data]: https://github.com/comet-ml/kangas/wiki/Exploring-data.md
-[Examples]: https://github.com/comet-ml/kangas/wiki/Examples.md
-[Kangas CLI]: https://github.com/comet-ml/kangas/wiki/Kangas-CLI.md
+[Reading data]: https://github.com/comet-ml/kangas/wiki/Reading-data
+[Constructing DataGrids]: https://github.com/comet-ml/kangas/wiki/Constructing-DataGrids
+[Exploring data]: https://github.com/comet-ml/kangas/wiki/Exploring-data
+[Examples]: https://github.com/comet-ml/kangas/wiki/Examples
+[Kangas CLI]: https://github.com/comet-ml/kangas/wiki/Kangas-CLI
 [Installation]: https://github.com/comet-ml/kangas/wiki/Installation.md
 [FAQ]: https://github.com/comet-ml/kangas/wiki/FAQ.md
 [security]: https://github.com/comet-ml/kangas/wiki/Security.md
