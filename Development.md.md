@@ -1,12 +1,14 @@
-## Backend - Python REST API
+## Development Installation
 
-You can edit the backend Python code without reinstalling by using:
+Getting the source:
 
 ```
 git clone git@github.com:comet-ml/kangas.git
 ```
 
-Install it locally:
+## Backend - Python REST API
+
+Install the Python backend from the above github clone:
 
 ```
 cd kangas/backend
@@ -14,6 +16,8 @@ pip install -e .
 ```
 
 ## Frontend - React Server Components
+
+Run the frontend live from source:
 
 ```
 cd kangas/frontend
