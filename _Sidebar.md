@@ -29,7 +29,7 @@
 [Exploring data]: https://github.com/comet-ml/kangas/wiki/Exploring-data
 [Examples]: https://github.com/comet-ml/kangas/wiki/Examples
 [Kangas CLI]: https://github.com/comet-ml/kangas/wiki/Kangas-CLI
-[Installation]: https://github.com/comet-ml/kangas/wiki/Installation.md
-[FAQ]: https://github.com/comet-ml/kangas/wiki/FAQ.md
-[security]: https://github.com/comet-ml/kangas/wiki/Security.md
-[development]: https://github.com/comet-ml/kangas/wiki/Development.md
+[Installation]: https://github.com/comet-ml/kangas/wiki/Installation
+[FAQ]: https://github.com/comet-ml/kangas/wiki/FAQ
+[security]: https://github.com/comet-ml/kangas/wiki/Security
+[development]: https://github.com/comet-ml/kangas/wiki/Development
