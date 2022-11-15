@@ -18,6 +18,7 @@
   * Under the Hood
     * [Security][security] - issues related to security
     * [Development][development] - setting up a development environment
+    * [Roadmap][roadmap] - plans and known issues
 
 [home]: https://github.com/comet-ml/kangas/wiki/Home
 [datagrid]: https://github.com/comet-ml/kangas/wiki/DataGrid
@@ -33,3 +34,4 @@
 [FAQ]: https://github.com/comet-ml/kangas/wiki/FAQ
 [security]: https://github.com/comet-ml/kangas/wiki/Security
 [development]: https://github.com/comet-ml/kangas/wiki/Development
+[roadmap]: https://github.com/comet-ml/kangas/wiki/Roadmap
