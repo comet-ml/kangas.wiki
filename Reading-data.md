@@ -38,7 +38,8 @@ Grouping on `labels` in the Kangas UI:
 
 ![HuggingFace Dataset](https://github.com/comet-ml/kangas/blob/main/imgs/huggingface-dataset.png)
 
-For more information on HuggingFace's datasets, see: https://huggingface.co/datasets
+In addition, Kangas can also read in annotation data (such as bounding boxes) from HuggingFace
+datasets. For more information on HuggingFace's datasets, see: https://huggingface.co/datasets
 
 ## CSV Files
 
