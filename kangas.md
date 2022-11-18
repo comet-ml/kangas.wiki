@@ -54,6 +54,7 @@ servers are started automatically when needed.
 
 ```python
 def show(datagrid=None,
+         filter=None,
          host=None,
          port=4000,
          debug=False,
@@ -69,6 +70,7 @@ in an IFrame or browser.
 
 - `datagrid` - (str) the DataGrid's location from current
   directory
+- `filter` - (str) a filter to set on the DataGrid
 - `host` - (str) the name or IP of the machine the
   servers should listen on.
 - `port` - (int) the port of the Kangas frontend server. The
@@ -87,6 +89,7 @@ in an IFrame or browser.
 ```python
 >>> import kangas
 >>> kangas.show("./example.datagrid")
+>>> kangas.show("./example.datagrid", "{'Column Name'} < 0.5")
 ```
 
 <a id="kangas.read_dataframe"></a>
@@ -142,7 +145,7 @@ Takes a columnar pandas dataframe and returns a DataGrid.
 def read_datagrid(filename, **kwargs)
 ```
 
-Reads a DataGrid from a filename. Returns
+Reads a DataGrid from a filename or URL. Returns
 the DataGrid.
 
 **Arguments**:
@@ -261,7 +264,7 @@ Takes a CSV filename and returns a DataGrid.
 **Arguments**:
 
 - `filename` - the CSV file or URL to import
-- `header` - if True, use the first row as column headings
+- `header` - (optional, int) row number (zero-based) of column headings
 - `sep` - used in the CSV parsing
 - `quotechar` - used in the CSV parsing
 - `heuristics` - if True, guess that some numbers might be dates
@@ -288,4 +291,3 @@ Takes a CSV filename and returns a DataGrid.
 >>> dg = kangas.read_csv("http://example.com/example.csv.zip")
 >>> dg.save()
 ```
-
