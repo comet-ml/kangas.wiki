@@ -1,4 +1,10 @@
-## DataGrid
+<a id="kangas.datatypes.datagrid"></a>
+
+# kangas.datatypes.datagrid
+
+<a id="kangas.datatypes.datagrid.DataGrid"></a>
+
+## DataGrid Objects
 
 ```python
 class DataGrid(object)
@@ -324,6 +330,25 @@ Download a file from a URL.
 
 ```
 >>> DataGrid.download("https://example.com/file.zip")
+```
+
+<a id="kangas.datatypes.datagrid.DataGrid.read_parquet"></a>
+
+#### read\_parquet
+
+```python
+@classmethod
+def read_parquet(cls, filename, **kwargs)
+```
+
+Takes a parquet filename or URL and returns a DataGrid.
+
+Note: requires pyarrow to be installed.
+
+**Example**:
+
+```
+>>> dg = DataGrid.read_parquet("userdata1.parquet")
 ```
 
 <a id="kangas.datatypes.datagrid.DataGrid.read_dataframe"></a>
@@ -801,3 +826,4 @@ Create the SQLite database on disk.
 ```
 >>> dg.save()
 ```
+

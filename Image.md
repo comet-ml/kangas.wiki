@@ -1,4 +1,10 @@
-## Image
+<a id="kangas.datatypes.image"></a>
+
+# kangas.datatypes.image
+
+<a id="kangas.datatypes.image.Image"></a>
+
+## Image Objects
 
 ```python
 class Image(Asset)
@@ -191,3 +197,4 @@ Under development.
 >>> image = Image()
 >>> image.add_annotations("Tumors", (50, 50), (100, 100), (200, 200), ...)
 ```
+

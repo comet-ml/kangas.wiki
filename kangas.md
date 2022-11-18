@@ -1,3 +1,5 @@
+<a id="kangas"></a>
+
 # kangas
 
 <a id="kangas.terminate"></a>
@@ -90,6 +92,24 @@ in an IFrame or browser.
 >>> import kangas
 >>> kangas.show("./example.datagrid")
 >>> kangas.show("./example.datagrid", "{'Column Name'} < 0.5")
+```
+
+<a id="kangas.read_parquet"></a>
+
+#### read\_parquet
+
+```python
+def read_parquet(filename, **kwargs)
+```
+
+Takes a parquet filename or URL and returns a DataGrid.
+
+Note: requires pyarrow to be installed.
+
+**Example**:
+
+```
+>>> dg = DataGrid.read_parquet("userdata1.parquet")
 ```
 
 <a id="kangas.read_dataframe"></a>
@@ -291,3 +311,4 @@ Takes a CSV filename and returns a DataGrid.
 >>> dg = kangas.read_csv("http://example.com/example.csv.zip")
 >>> dg.save()
 ```
+
