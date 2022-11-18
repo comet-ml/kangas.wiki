@@ -1,10 +1,10 @@
-## DataGrid 
+## DataGrid
 
 ```python
 class DataGrid(object)
 ```
 
-DataGrid instances have the following attributes:
+DataGrid instances have the following atrributes:
 
 * columns - a list of column names, or a dict of column names
     mapped to column types
@@ -21,7 +21,6 @@ def __init__(data=None,
              name="Untitled",
              datetime_format="%Y/%m/%d",
              heuristics=False,
-             filename=None,
              converters=None)
 ```
 
@@ -36,7 +35,6 @@ Create a DataGrid instance.
   are read. For example, use "%Y/%m/%d" for dates like
   "2022/12/01".
 - `heuristics` - if True, guess that some numbers might be dates
-- `filename` - (optional, str) filename or URL to load DataGrid from
 - `converters` - (optional, dict) dictionary of functions to convert items
   into values. Keys are str (to match column name)
   
@@ -85,7 +83,8 @@ Create a DataGrid instance.
 #### show
 
 ```python
-def show(host=None,
+def show(filter=None,
+         host=None,
          port=4000,
          debug=False,
          height="750px",
@@ -99,6 +98,7 @@ Open DataGrid in an IFrame in the jupyter environment or browser.
 
 - `host` - (optional, str) the host name or IP number for the servers
   to listen to
+- `filter` - (optional, str) a filter to set on the DataGrid
 - `port` - (optional, int) the port number for the servers to listen to
 - `debug` - (optional, bool) if True, will display additional information
   from the server (may not be visible in a notebook)
@@ -114,6 +114,7 @@ Open DataGrid in an IFrame in the jupyter environment or browser.
 >>> dg = kg.DataGrid()
 >>> # append data to DataGrid
 >>> dg.show()
+>>> dg.show("{'Column Name'} == 'category three'")
 ```
 
 <a id="kangas.datatypes.datagrid.DataGrid.set_columns"></a>
@@ -403,7 +404,7 @@ Takes a CSV filename and returns a DataGrid.
 **Arguments**:
 
 - `filename` - the CSV file to import
-- `header` - (optional, bool) if True, use the first row as column headings
+- `header` - (optional, int) row number (zero-based) of column headings
 - `sep` - (optional, str) used in the CSV parsing
 - `quotechar` - (optional, str) used in the CSV parsing
 - `datetime_format` - (optional, str) the datetime format
@@ -703,6 +704,38 @@ Get the count of items given a where expression.
 894
 ```
 
+<a id="kangas.datatypes.datagrid.DataGrid.select_dataframe"></a>
+
+#### select\_dataframe
+
+```python
+def select_dataframe(where="1",
+                     sort_by=None,
+                     sort_desc=False,
+                     computed_columns=None)
+```
+
+Perform a selection on the database, including possibly a
+query, and returning rows in various sort orderings.
+
+**Arguments**:
+
+- `where` - (optional, str) a Python expression where column names are
+  written as {"Column Name"}.
+- `sort_by` - (optional, str) name of column to sort on
+- `sort_desc` - (optional, bool) sort descending?
+- `computed_columns` - (optional, dict) a dictionary with the keys
+  being the column name, and value is a string describing the
+  expression of the column. Uses same syntax and semantics
+  as the filter query expressions.
+  
+
+**Example**:
+
+```
+>>> df = dg.select_dataframe("{'column name 1'} == {'column name 2'} and {'score'} < -1")
+```
+
 <a id="kangas.datatypes.datagrid.DataGrid.select"></a>
 
 #### select
@@ -712,7 +745,8 @@ def select(where="1",
            sort_by=None,
            sort_desc=False,
            to_dicts=False,
-           count=False)
+           count=False,
+           computed_columns=None)
 ```
 
 Perform a selection on the database, including possibly a
@@ -727,6 +761,10 @@ query, and returning rows in various sort orderings.
 - `to_dicts` - (optional, cool) if True, return the rows in dicts where
   the keys are the column names.
 - `count` - (optional, bool) if True, return the count of matching rows
+- `computed_columns` - (optional, dict) a dictionary with the keys
+  being the column name, and value is a string describing the
+  expression of the column. Uses same syntax and semantics
+  as the filter query expressions.
   
 
 **Example**:
@@ -763,4 +801,3 @@ Create the SQLite database on disk.
 ```
 >>> dg.save()
 ```
-
