@@ -107,7 +107,7 @@ Under development.
 #### add\_regions
 
 ```python
-def add_regions(label, *regions, score=None)
+def add_regions(label, *regions, score=None, **metadata)
 ```
 
 Add polygon regions to an image.
@@ -132,7 +132,7 @@ Add polygon regions to an image.
 #### add\_bounding\_boxes
 
 ```python
-def add_bounding_boxes(label, *boxes, score=None)
+def add_bounding_boxes(label, *boxes, score=None, **metadata)
 ```
 
 Add bounding boxes to an image.
@@ -159,7 +159,7 @@ Add bounding boxes to an image.
 #### add\_mask
 
 ```python
-def add_mask(label, image)
+def add_mask(label, image, **metadata)
 ```
 
 Add a mask to an image.
@@ -178,7 +178,7 @@ Under development.
 #### add\_annotations
 
 ```python
-def add_annotations(text, anchor, *points, score=None)
+def add_annotations(text, anchor, *points, score=None, **metadata)
 ```
 
 Add an annotation to an image.
@@ -190,3 +190,4 @@ Under development.
 ```
 >>> image = Image()
 >>> image.add_annotations("Tumors", (50, 50), (100, 100), (200, 200), ...)
+```
