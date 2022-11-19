@@ -98,6 +98,7 @@ These are mostly used with column values:
 * `{"Column Name"}.rstrip()`
 * `{"Column Name"}.upper()`
 * `{"Column Name"}.lower()`
+* `{"Column Name"}.split(DELIM[, MAXSPLITS])`
 
 
 Python if/else expression
