@@ -23,3 +23,4 @@ Bug | RND-61 |  @comet-ml/comet-react-query-builder is a dependency for querybui
 Task | RND-58 | Port Query Builder to RSC
 Task | RND-43 | Allow curves to be plotted on global x and y ranges
 Task | RND-40 |  Where to put decimal precision option?
+Task | RND-127 | Sort by multiple columns
