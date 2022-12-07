@@ -122,10 +122,13 @@ After reading or constructing, you can remove rows using the `DataGrid.pop(INDEX
 ```python
 dg.pop(0)
 ```
-
 The `INDEX` is a zero-based integer.
 
 For additional information see:
 * [DataGrid.append()](https://github.com/comet-ml/kangas/wiki/DataGrid#append)
 * [DataGrid.extend()](https://github.com/comet-ml/kangas/wiki/DataGrid#extend)
 * [DataGrid.pop()](https://github.com/comet-ml/kangas/wiki/DataGrid#pop)
+
+## Full Example 
+
+Check out the [MNIST Classification Example](https://github.com/comet-ml/kangas/blob/main/examples/mnist_script.py) to see a full code example!
