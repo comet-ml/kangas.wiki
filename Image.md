@@ -27,7 +27,8 @@ def __init__(data=None,
              channels="last",
              metadata=None,
              source=None,
-             unserialize=False)
+             unserialize=False,
+             color_order="rgb")
 ```
 
 Logs the image.
@@ -67,6 +68,9 @@ Logs the image.
   setting that indicates where the color information is in the format
   of the 2D data. 'last' indicates that the data is in (rows, columns,
   channels) where 'first' indicates (channels, rows, columns).
+- `color_order` - Optional. Default 'rgb'. The color order of the incoming
+  image data. Only applied when data is an array and color_order is
+  "bgr".
 
 <a id="kangas.datatypes.image.Image.to_pil"></a>
 
@@ -80,7 +84,7 @@ Return the image as a Python Image Library (PIL) image.
 
 **Example**:
 
-```
+```python
 >>> import kangas as kg
 >>> image = kg.Image("filename.jpg").to_pil()
 >>> image.show()
@@ -128,7 +132,7 @@ Add polygon regions to an image.
 
 **Example**:
 
-```
+```python
 >>> image = Image()
 >>> image.add_regions("car", [(x1, y1), ...], [(x2, y2), ...])
 ```
@@ -153,7 +157,7 @@ Add bounding boxes to an image.
 
 **Example**:
 
-```
+```python
 >>> image = Image()
 >>> box1 = [(x1, y1), (x2, y2)]
 >>> box2 = [(x1, y1), (x2, y2)]
@@ -174,7 +178,7 @@ Under development.
 
 **Example**:
 
-```
+```python
 >>> image = Image()
 >>> image.add_mask("attention", Image(MASK))
 ```
@@ -193,7 +197,7 @@ Under development.
 
 **Example**:
 
-```
+```python
 >>> image = Image()
 >>> image.add_annotations("Tumors", (50, 50), (100, 100), (200, 200), ...)
 ```

@@ -7,7 +7,7 @@
 ## DataGrid Objects
 
 ```python
-class DataGrid(object)
+class DataGrid()
 ```
 
 DataGrid instances have the following atrributes:
@@ -134,7 +134,7 @@ def set_columns(columns)
 Set the columns. `columns` is either a list of column names, or a
 dict where the key is the column name, and the value is a DataGrid
 type. Vaild DataGrid types are: "INTEGER", "FLOAT", "BOOLEAN",
-"DATETIME", "TEXT", "JSON", or "IMAGE-ASSET".
+"DATETIME", "TEXT", "JSON", "VECTOR", or "IMAGE-ASSET".
 
 **Example**:
 
@@ -182,7 +182,7 @@ Save a DataGrid as a Comma Separated Values (CSV) file.
 
 **Example**:
 
-```
+```python
 >>> dg.to_csv()
 ```
 
@@ -198,7 +198,7 @@ Convert a DataGrid into a pandas dataframe.
 
 **Example**:
 
-```
+```python
 >>> df = dg.to_dataframe()
 ```
 
@@ -248,7 +248,7 @@ Get either a row or a column from the DataGrid.
 - `item` - (str or int) - if int, return the zero-based row; if str
   then item is the column name to return
   
-```
+```python
 >>> dg = DataGrid(columns=["column 1", "column 2"])
 >>> dg.append([1, "one"])
 >>> dg.append([2, "two"])
@@ -272,7 +272,7 @@ The number of rows in the DataGrid.
 **Example**:
 
   
-```
+```python
 >>> dg.nrows
 42
 ```
@@ -291,7 +291,7 @@ The number of columns in the DataGrid.
 **Example**:
 
   
-```
+```python
 >>> dg.ncols
 10
 ```
@@ -310,7 +310,7 @@ The (rows, columns) in the DataGrid.
 **Example**:
 
   
-```
+```python
 >>> dg.shape
 (10, 42)
 ```
@@ -328,7 +328,7 @@ Download a file from a URL.
 
 **Example**:
 
-```
+```python
 >>> DataGrid.download("https://example.com/file.zip")
 ```
 
@@ -347,7 +347,7 @@ Note: requires pyarrow to be installed.
 
 **Example**:
 
-```
+```python
 >>> dg = DataGrid.read_parquet("userdata1.parquet")
 ```
 
@@ -364,7 +364,7 @@ Takes a columnar pandas dataframe and returns a DataGrid.
 
 **Example**:
 
-```
+```python
 >>> dg = DataGrid.read_dataframe(df)
 ```
 
@@ -377,13 +377,42 @@ Takes a columnar pandas dataframe and returns a DataGrid.
 def read_json(cls, filename, **kwargs)
 ```
 
-Read JSON Line files.
-https://jsonlines.org/
+Read JSON data, or JSON or JSON Line files [1]. JSON should be a
+list of objects, or a series of objects, one per line.
+
+**Arguments**:
+
+- `filename` - the name of the file or URL to read the JSON from,
+  or the data
+- `datetime_format` - (str) the Python date format that dates
+  are read. For example, use "%Y/%m/%d" for dates like
+  "2022/12/01".
+- `heuristics` - (bool) whether to guess that some float values are
+  datetime representations
+- `name` - (str) the name to use for the DataGrid
+- `converters` - (dict) dictionary of functions where the key
+  is the columns name, and the value is a function that
+  takes a value and converts it to the proper type and
+  form.
+  
+- `Note` - the file or URL may end with ".zip", ".tgz", ".gz", or ".tar"
+  extension. If so, it will be downloaded and unarchived. The JSON
+  file is assumed to be in the archive with the same name as the
+  file/URL. If it is not, then please use the kangas.download()
+  function to download, and then read from the downloaded file.
+  
+  [1] - https://jsonlines.org/
+  
 
 **Example**:
 
-```
+```python
+>>> from kangas import DataGrid
 >>> dg = DataGrid.read_json("json_line_file.json")
+>>> dg = DataGrid.read_json("https://instances.social/instances.json")
+>>> dg = DataGrid.read_json("https://company.com/data.json.zip")
+>>> dg = DataGrid.read_json("https://company.com/data.json.gz")
+>>> dg.save()
 ```
 
 <a id="kangas.datatypes.datagrid.DataGrid.read_datagrid"></a>
@@ -404,7 +433,7 @@ Read (load) a datagrid file.
 
 **Example**:
 
-```
+```python
 >>> dg = DataGrid.read_datagrid("mnist.datagrid")
 ```
 
@@ -441,7 +470,7 @@ Takes a CSV filename and returns a DataGrid.
 
 **Example**:
 
-```
+```python
 >>> dg = DataGrid.read_csv("results.csv")
 ```
 
@@ -457,7 +486,7 @@ Display information about the DataGrid.
 
 **Example**:
 
-```
+```python
 >>> dg.info()
 DataGrid (on disk)
     Name   : coco-500-with-bbox
@@ -491,7 +520,7 @@ Display the last n rows of the DataGrid.
 
 **Example**:
 
-```
+```python
 >>> dg.head()
          row-id              ID           Score      Confidence        Filename
               1          391895 0.4974163872616 0.5726406230662 COCO_val2014_00
@@ -500,7 +529,6 @@ Display the last n rows of the DataGrid.
               4          318219 0.8879546879811 0.2918134509273 COCO_val2014_00
               5          554625 0.5889039105388 0.8253719528139 COCO_val2014_00
 [500 rows x 4 columns]
-
 ```
 
 <a id="kangas.datatypes.datagrid.DataGrid.tail"></a>
@@ -520,7 +548,7 @@ Display the last n rows of the DataGrid.
 
 **Example**:
 
-```
+```python
 >>> dg.tail()
          row-id              ID           Score      Confidence        Filename
             496          391895 0.4974163872616 0.5726406230662 COCO_val2014_00
@@ -545,7 +573,7 @@ a list of strings.
 
 **Example**:
 
-```
+```python
 >>> dg.get_columns()
 ['ID', 'Image', 'Score', 'Confidence', 'Filename']
 ```
@@ -571,7 +599,7 @@ Append a column to the DataGrid.
 
 **Example**:
 
-```
+```python
 >>> dg.append_column("New Column Name", ["row1", "row2", "row3", "row4"])
 ```
 
@@ -580,36 +608,45 @@ Append a column to the DataGrid.
 #### append\_columns
 
 ```python
-def append_columns(column_names, rows, verify=True)
+def append_columns(columns, rows=None, verify=True)
 ```
 
 Append columns to the DataGrid.
 
 **Arguments**:
 
-- `column_names` - list of column names to append
-- `rows` - list of list of values per row
+- `columns` - list of column names to append if rows is given
+  or dictionary of column names as keys, and column
+  rows as values.
+- `rows` - (optional, list) list of list of values per row
 - `verify` - (optional, bool) if True, verify the data
   
 
 **Example**:
 
-```
+```python
 >>> dg = kg.DataGrid(columns=["a", "b"])
->>> dg.append([1, 1])
->>> dg.append([2, 2])
+>>> dg.append([11, 12])
+>>> dg.append([21, 22])
 >>> dg.append_columns(
 ...     ["New Column 1", "New Column 2"],
 ...     [
-...      ["row1 col1", "row1 col2"],
-...      ["row2 col1", "row2 col2"],
+...      ["row1 col1",
+...       "row2 col1"],
+...      ["row1 col2",
+...       "row2 col2"],
 ...     ])
+>>> dg.append_columns(
+...     {"New Column 3": ["row1 col3",
+...                       "row2 col3"],
+...      "New Column 4": ["row1 col4",
+...                       "row2 col4"],
+...     })
 >>> dg.info()
-         row-id               a               b    New Column 1    New Column 2
-              1               1               1       row1 col1       row1 col2
-              2               2               2       row2 col1       row2 col2
-
-[2 rows x 4 columns]
+row-id   a   b  New Column 1  New Column 2  New Column 3  New Column 4
+     1  11  12     row1 col1     row1 col2     row1 col3     row1 col4
+     2  21  22     row2 col1     row2 col2     row2 col3     row2 col4
+[2 rows x 6 columns]
 ```
 
 <a id="kangas.datatypes.datagrid.DataGrid.pop"></a>
@@ -629,7 +666,7 @@ Pop a row by index from an in-memory DataGrid.
 
 **Example**:
 
-```
+```python
 >>> row = dg.pop(0)
 ```
 
@@ -645,7 +682,7 @@ Append this row onto the datagrid data.
 
 **Example**:
 
-```
+```python
 >>> dg.append(["column 1 value", "column 2 value", ...])
 ```
 
@@ -673,7 +710,7 @@ Extend the datagrid with the given rows.
 
 **Example**:
 
-```
+```python
 >>> dg.extend([
 ...     ["row 1, column 1 value", "row 1, column 2 value", ...],
 ...     ["row 2, column 1 value", "row 2, column 2 value", ...],
@@ -693,7 +730,7 @@ Get the DataGrid schema.
 
 **Example**:
 
-```
+```python
 >>> dg.get_schema()
 {'row-id': {'field_name': 'column_0', 'type': 'ROW_ID'},
  'ID': {'field_name': 'column_1', 'type': 'INTEGER'},
@@ -724,7 +761,7 @@ Get the count of items given a where expression.
 
 **Example**:
 
-```
+```python
 >>> dg.select_count("{'column 1'} > 0.5")
 894
 ```
@@ -737,7 +774,9 @@ Get the count of items given a where expression.
 def select_dataframe(where="1",
                      sort_by=None,
                      sort_desc=False,
-                     computed_columns=None)
+                     computed_columns=None,
+                     limit=None,
+                     offset=0)
 ```
 
 Perform a selection on the database, including possibly a
@@ -749,6 +788,8 @@ query, and returning rows in various sort orderings.
   written as {"Column Name"}.
 - `sort_by` - (optional, str) name of column to sort on
 - `sort_desc` - (optional, bool) sort descending?
+- `limit` - (optional, int) select at most this value
+- `offset` - (optional, int) start selection at this offset
 - `computed_columns` - (optional, dict) a dictionary with the keys
   being the column name, and value is a string describing the
   expression of the column. Uses same syntax and semantics
@@ -757,7 +798,7 @@ query, and returning rows in various sort orderings.
 
 **Example**:
 
-```
+```python
 >>> df = dg.select_dataframe("{'column name 1'} == {'column name 2'} and {'score'} < -1")
 ```
 
@@ -771,7 +812,9 @@ def select(where="1",
            sort_desc=False,
            to_dicts=False,
            count=False,
-           computed_columns=None)
+           computed_columns=None,
+           limit=None,
+           offset=0)
 ```
 
 Perform a selection on the database, including possibly a
@@ -783,6 +826,8 @@ query, and returning rows in various sort orderings.
   written as {"Column Name"}.
 - `sort_by` - (optional, str) name of column to sort on
 - `sort_desc` - (optional, bool) sort descending?
+- `limit` - (optional, int) select at most this value
+- `offset` - (optional, int) start selection at this offset
 - `to_dicts` - (optional, cool) if True, return the rows in dicts where
   the keys are the column names.
 - `count` - (optional, bool) if True, return the count of matching rows
@@ -794,7 +839,7 @@ query, and returning rows in various sort orderings.
 
 **Example**:
 
-```
+```python
 >>> dg.select("{'column name 1'} == {'column name 2'} and {'score'} < -1")
 [
    ["row 1, column 1 value", "row 1, column 2 value", ...],
@@ -823,7 +868,7 @@ Create the SQLite database on disk.
 
 **Example**:
 
-```
+```python
 >>> dg.save()
 ```
 
