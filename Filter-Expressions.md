@@ -38,6 +38,18 @@ You can use any of Python's operators, including:
 * `not` - flip the boolean value
 * `in` - is value in a list of values
 
+Also you can use Python's comparison operator chaining. That is, any of the above operators can be used in a shorthand way as follows:
+
+```python
+{"column a"} < {"column b"} < {"column c"}
+```
+
+which is shorthand for:
+
+```python
+{"column a"} < {"column b"} and {"column b"} < {"column c"}
+```
+
 Use `is None` and `is not None` for selecting rows that have null values. Otherwise,
 null values are ignored in most other uses.
 
