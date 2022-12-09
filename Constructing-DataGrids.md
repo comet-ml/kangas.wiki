@@ -96,7 +96,7 @@ An image's metadata can be viewed in the image's expanded dialog in the UI.
 
 ## Appending columns
 
-Before saving your DataGrid, you may add additional columns:
+Before or after saving your DataGrid, you may add additional columns:
 
 ```python
 dg.append_column("column name", [row1_value, row2_value, row3_value, ...])
@@ -105,11 +105,24 @@ or:
 
 ```python
 dg.append_columns(
-    ["column 1 name", "column 2 name"], 
-    [
-        [row1_value1, row1_value1, row1_value1, ...],
-        [row2_value1, row2_value2, row2_value3, ...],
-    ]
+  ["New Column 1", "New Column 2"],
+   [
+    ["row1 col1",
+     "row2 col1"],
+    ["row1 col2",
+     "row2 col2"],
+  ],
+)
+```
+
+or:
+
+```python
+dg.append_columns(
+    {
+     "column 1 name": [row1_col1, row2_col1, row3_col1, ...],
+     "column 2 name": [row1_col2, row2_col2, row3_col2, ...],
+    }
 )
 ```
 
