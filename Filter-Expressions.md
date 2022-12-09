@@ -61,7 +61,7 @@ operator to access values:
 or nested values:
 
 ```python
-{"Image"}.labels.contains("dog")
+{"Image"}.labels.dog > 2
 ```
 The dotted-name path following a column of JSON data deviates from Python semantics. In addition, the path can only be use for nested dictionaries. If the JSON has a list, then you will not be able to use the dotted-name syntax. However, you can use Python's list comprehension, like these examples:
 
@@ -90,7 +90,7 @@ Python String and JSON methods
 
 These are mostly used with column values:
 
-* `{"Column Name"}.contains(STRING)`
+* `STRING in {"Column Name"}`
 * `{"Column Name"}.endswith(STRING)`
 * `{"Column Name"}.startswith(STRING)`
 * `{"Column Name"}.strip()`
