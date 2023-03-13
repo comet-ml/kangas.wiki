@@ -118,3 +118,12 @@ For exporting to Comet:
 ```
 kangas export --comet my-workspace/my-project samples.datagrid --output_dir=/tmp
 ```
+## Upgrade
+
+To upgrade annotations from Kangas 1 to Kangas 2, use:
+
+```
+kangas upgrade filename.datagrid
+# or:
+kangas upgrade *.datagrid
+```
