@@ -92,10 +92,12 @@ Create a DataGrid instance.
 def show(filter=None,
          host=None,
          port=4000,
-         debug=False,
+         debug=None,
          height="750px",
          width="100%",
-         protocol="http")
+         protocol="http",
+         hide_selector=None,
+         **kwargs)
 ```
 
 Open DataGrid in an IFrame in the jupyter environment or browser.
@@ -106,10 +108,11 @@ Open DataGrid in an IFrame in the jupyter environment or browser.
   to listen to
 - `filter` - (optional, str) a filter to set on the DataGrid
 - `port` - (optional, int) the port number for the servers to listen to
-- `debug` - (optional, bool) if True, will display additional information
+- `debug` - (optional, str) will display additional information
   from the server (may not be visible in a notebook)
 - `height` - (optional, str) the height of iframe in px or percentage
 - `width` - (optional, str) the width of iframe in px or percentage
+- `kwargs` - additional URL parameters to pass to server
   
 
 **Example**:
@@ -121,6 +124,7 @@ Open DataGrid in an IFrame in the jupyter environment or browser.
 >>> # append data to DataGrid
 >>> dg.show()
 >>> dg.show("{'Column Name'} == 'category three'")
+>>> dg.show("{'Column Name'} == 'category three'", group="Another Column Name")
 ```
 
 <a id="kangas.datatypes.datagrid.DataGrid.set_columns"></a>
@@ -207,7 +211,7 @@ Convert a DataGrid into a pandas dataframe.
 #### to\_dicts
 
 ```python
-def to_dicts(column_names=None)
+def to_dicts(column_names=None, format_map=None)
 ```
 
 Iterate over data, returning dicts.
@@ -216,6 +220,8 @@ Iterate over data, returning dicts.
 
 - `column_names` - (optional, list of str) only return the given
   column names
+- `format_map` - (optional, dict) dictionary of column type to
+  function that takes a value, and returns a new value.
   
 ```python
 >>> dg = DataGrid(columns=["column 1", "column 2"])
@@ -330,6 +336,29 @@ Download a file from a URL.
 
 ```python
 >>> DataGrid.download("https://example.com/file.zip")
+```
+
+<a id="kangas.datatypes.datagrid.DataGrid.read_sklearn"></a>
+
+#### read\_sklearn
+
+```python
+@classmethod
+def read_sklearn(cls, dataset_name)
+```
+
+Load a sklearn dataset by name.
+
+**Arguments**:
+
+- `dataset_name` - (str) one of: 'boston', 'breast_cancer',
+  'diabetes', 'digits', 'iris', 'wine'
+  
+
+**Example**:
+
+```python
+>>> dg = DataGrid.read_sklearn("iris")
 ```
 
 <a id="kangas.datatypes.datagrid.DataGrid.read_parquet"></a>
@@ -578,6 +607,34 @@ a list of strings.
 ['ID', 'Image', 'Score', 'Confidence', 'Filename']
 ```
 
+<a id="kangas.datatypes.datagrid.DataGrid.append_pca_column"></a>
+
+#### append\_pca\_column
+
+```python
+def append_pca_column(*columns, new_column=None, scale=True, **kwargs)
+```
+
+Append a PCA column given the name of a VECTOR column.
+
+**Arguments**:
+
+- `columns` - (str) the name(s) of FLOAT or VECTOR column(s)
+- `new_column` - (str, optional) the new column name
+  
+
+**Notes**:
+
+  You must save the DataGrid before adding a PCA column.
+  
+```python
+>>> dg = kg.DataGrid(
+...     columns=["vector column"],
+...     data=[[...], [...], ...]
+>>> dg.save()
+>>> dg.append_pca_column("vector column")
+```
+
 <a id="kangas.datatypes.datagrid.DataGrid.append_column"></a>
 
 #### append\_column
@@ -814,7 +871,8 @@ def select(where="1",
            count=False,
            computed_columns=None,
            limit=None,
-           offset=0)
+           offset=0,
+           debug=False)
 ```
 
 Perform a selection on the database, including possibly a
@@ -871,4 +929,50 @@ Create the SQLite database on disk.
 ```python
 >>> dg.save()
 ```
+
+<a id="kangas.datatypes.datagrid.DataGrid.set_about"></a>
+
+#### set\_about
+
+```python
+def set_about(markdown)
+```
+
+Set the about page for this DataGrid.
+
+**Arguments**:
+
+- `markdown` - (str) the text of the markdown About text
+
+<a id="kangas.datatypes.datagrid.DataGrid.get_about"></a>
+
+#### get\_about
+
+```python
+def get_about()
+```
+
+Get the about page for this DataGrid.
+
+<a id="kangas.datatypes.datagrid.DataGrid.display_about"></a>
+
+#### display\_about
+
+```python
+def display_about()
+```
+
+Display the about page for this DataGrid as markdown.
+
+Note: this requires being in an IPython-like environment.
+
+<a id="kangas.datatypes.datagrid.DataGrid.upgrade"></a>
+
+#### upgrade
+
+```python
+def upgrade()
+```
+
+Upgrade to latest version of datagrid.
 

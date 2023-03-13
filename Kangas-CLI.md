@@ -13,7 +13,7 @@ kangas server
 kangas server filename.datagrid
 ```
 
-In addition, you can use a URL (in a supported archive format) that is a datagrid, CSV, or HuggingFace dataset name. Examples:
+Examples:
 
 ```
 kangas server https://github.com/dsblank/examples/raw/main/mnist-60000-after-5-epochs.datagrid.zip
@@ -21,112 +21,100 @@ kangas server https://github.com/caleb-kaiser/kangas_examples/raw/master/coco-50
 kangas server https://github.com/WillKoehrsen/Hands-On-Machine-Learning/raw/master/handson-ml-master/datasets/housing/housing.csv
 ```
 
-And also using a HuggingFace dataset:
+See [Development](https://github.com/comet-ml/kangas/wiki/Development) for full description of server flags.
+
+## Kangas Import/Export
+
+Kangas can import from, and export to specific targets. Currently Kangas supports:
+
+* huggingface
+* comet
+
+Additional integrations are welcome!
+
+### Import
+
+Import can import datasets (including images and annotations).
 
 ```
-kangas server cppe-5 --split test
+kangas import [-h] [--comet] [--huggingface] [--debug] [--options KEY=VALUE [KEY=VALUE ...]] PATH NAME
 ```
 
-Full description of server options:
+Positional arguments:
 
 ```
-usage: kangas server [-h] 
-                     [-r ROOT] 
-                     [-b BACKEND] 
-                     [-bp BACKEND_PORT] 
-                     [--backend-proxy BACKEND_PROXY] 
-                     [-f FRONTEND] 
-                     [-fp FRONTEND_PORT] 
-                     [-o OPEN] [--host HOST] 
-                     [--debug] 
-                     [--terminate] 
-                     [--protocol PROTOCOL]
-                     [--colab COLAB]
-                     [DATAGRID]
+  PATH                  The source-specific path: workspace/project
+  NAME                  The name of the DataGrid to create
+```
 
-positional arguments:
-  DATAGRID              Open a particular DataGrid; optional, you can select which DataGrid to use in UI
+Optional arguments:
 
-optional arguments:
+```
   -h, --help            show this help message and exit
-  -r ROOT, --root ROOT  The directory from which to server datagrid files; also can use KANGAS_ROOT env variable
-  -b BACKEND, --backend BACKEND
-                        The backend to use; use 'no' for no backend
-  -bp BACKEND_PORT, --backend-port BACKEND_PORT
-                        The backend port to use; default is frontend port + 1
-  --backend-proxy BACKEND_PROXY
-                        The backend proxy URL to use
-  -f FRONTEND, --frontend FRONTEND
-                        The frontend to use; use 'no' for no frontend
-  -fp FRONTEND_PORT, --frontend-port FRONTEND_PORT
-                        The frontend port to use
-  -o OPEN, --open OPEN  How to open page in a webbrowser; 'tab', 'window', or 'no'
-  --host HOST           The name or IP the servers will listen on
-  --debug               Use this flag to display output from servers
-  --terminate           Kill the Kangas servers
-  --protocol PROTOCOL, -p PROTOCOL
-                        Use this flag to set a protocol for server requests. Defaults to http
-  --colab COLAB         Use this flag to specify if Kangas is in a Colab environment. Defaults to false
+  --comet               Use comet as the source
+  --huggingface         Use huggingface as the source
+  --debug               Show debugging information
+  --options KEY=VALUE [KEY=VALUE ...]
+                        Pass the following KEY=VALUE pairs;
+                            for --huggingface: --options split=train streaming=True seed=42
+                                     samples=100 private=True push=False
+                                     labels=objects:category bbox=objects:bbox:xyxy
+                                     ids=objects:bbox_id
 ```
 
-## Kangas Viewer
+Examples:
 
-The Kangas CLI viewer is provided for debugging and other testing. Normally, you would use the web-based UI.
-
-To run the viewer:
+Import a dataset from huggingface, and map the annotations from the "objects" field (real example):
 
 ```
-kangas viewer
-kangas viewer filename.datagrid
+kangas import --huggingface detection-datasets/fashionpedia_4_categories fashionpedia.datagrid \
+    --options split=val samples=10 labels=objects:category bbox=objects:bbox:xyxy ids=objects:bbox_id
 ```
 
-Full description of viewer options:
+Format options for bbox are: `xyxy` and `xywh`.
+
+Import a dataset from Comet. This will construct a DataGrid with a column name "Image". Includes annotations (real example):
 
 ```
-usage: kangas viewer [-h] 
-                     [--port PORT] 
-                     [--host HOST] 
-                     [--protocol PROTOCOL] 
-                     [--debug] 
-                     [--width WIDTH] 
-                     [--offset OFFSET] 
-                     [--group-by GROUP_BY] 
-                     [--where-expr WHERE_EXPR] 
-                     [--limit LIMIT] 
-                     [--sort-by SORT_BY]
-                     [--sort-desc] 
-                     [--select SELECT [SELECT ...]] 
-                     [--query-type QUERY_TYPE] 
-                     [--column-name COLUMN_NAME] 
-                     [--column-value COLUMN_VALUE] 
-                     [--column-offset COLUMN_OFFSET]
-                     [--column-limit COLUMN_LIMIT] 
-                     [--asset-id ASSET_ID] 
-                     [--computed-columns COMPUTED_COLUMNS]
-                     [dgid]
+kangas import --comet dsblank/coco-500 coco-500.datagrid
+```
 
-positional arguments:
-  dgid
+### Export
 
-optional arguments:
+Export can send datasets (including images and annotations).
+
+```
+kangas export [-h] [--comet] [--debug] [--huggingface] [--options KEY=VALUE [KEY=VALUE ...]] [PATH] NAME
+```
+
+Positional arguments:
+
+```
+  PATH                  The target-specific path: workspace/project/exp, workspace/project, project, or nothing
+  NAME                  The name of the DataGrid to upload to host
+```
+
+Optional arguments:
+
+```
   -h, --help            show this help message and exit
-  --port PORT
-  --host HOST
-  --protocol PROTOCOL
-  --debug
-  --width WIDTH
-  --offset OFFSET
-  --group-by GROUP_BY
-  --where-expr WHERE_EXPR
-  --limit LIMIT
-  --sort-by SORT_BY
-  --sort-desc
-  --select SELECT [SELECT ...]
-  --query-type QUERY_TYPE
-  --column-name COLUMN_NAME
-  --column-value COLUMN_VALUE
-  --column-offset COLUMN_OFFSET
-  --column-limit COLUMN_LIMIT
-  --asset-id ASSET_ID
-  --computed-columns COMPUTED_COLUMNS
+  --comet               Use comet as the target
+  --debug               Show debugging information
+  --huggingface         Use huggingface as the target
+  --options KEY=VALUE [KEY=VALUE ...]
+                        Pass the following KEY=VALUE pairs; for --comet: --options output_dir=DIR; for --huggingface --options limit=N
+```
+
+Examples:
+
+For exporting to huggingface:
+
+```
+kangas export --huggingface my-org/my-new-dataset samples.datagrid --options limit=1000
+```
+
+For exporting to Comet:
+
+```
+kangas export --comet my-workspace/my-project samples.datagrid --output_dir=/tmp
 ```

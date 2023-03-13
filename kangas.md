@@ -24,7 +24,11 @@ Note: this should never be needed.
 #### launch
 
 ```python
-def launch(host=None, port=4000, debug=False, protocol="http")
+def launch(host=None,
+           port=4000,
+           debug=None,
+           protocol="http",
+           hide_selector=None)
 ```
 
 Launch the Kangas servers.
@@ -38,7 +42,7 @@ servers are started automatically when needed.
   servers should listen on.
 - `port` - (int) the port of the Kangas frontend server. The
   backend server will start on port + 1.
-- `debug` - (bool) if True, debugging output will be
+- `debug` - (str) the debugging output level will be
   shown as you run the servers.
   
 
@@ -59,10 +63,12 @@ def show(datagrid=None,
          filter=None,
          host=None,
          port=4000,
-         debug=False,
+         debug=None,
          height="750px",
          width="100%",
-         protocol="http")
+         protocol="http",
+         hide_selector=False,
+         **kwargs)
 ```
 
 Start the Kangas servers and show the DatGrid UI
@@ -77,12 +83,13 @@ in an IFrame or browser.
   servers should listen on.
 - `port` - (int) the port of the Kangas frontend server. The
   backend server will start on port + 1.
-- `debug` - (bool) if True, debugging output will be
+- `debug` - (str) debugging output level will be
   shown as you run the servers.
 - `height` - (str) the height (in "px" pixels) of the
   iframe shown in the Jupyter notebook.
 - `width` - (str) the width (in "px" pixels or "%" percentages) of the
   iframe shown in the Jupyter notebook.
+- `kwargs` - additional URL parameters to pass to server
   
 
 **Example**:
@@ -92,6 +99,31 @@ in an IFrame or browser.
 >>> import kangas
 >>> kangas.show("./example.datagrid")
 >>> kangas.show("./example.datagrid", "{'Column Name'} < 0.5")
+>>> kangas.show("./example.datagrid", "{'Column Name'} < 0.5", group="Another Column Name")
+```
+
+<a id="kangas.read_sklearn"></a>
+
+#### read\_sklearn
+
+```python
+def read_sklearn(dataset_name)
+```
+
+Load a sklearn dataset by name.
+
+**Arguments**:
+
+- `dataset_name` - (str) one of: 'boston', 'breast_cancer',
+  'diabetes', 'digits', 'files', 'iris',
+  'linnerud', 'sample_image', 'sample_images',
+  'svmlight_file', 'svmlight_files', 'wine'
+  
+
+**Example**:
+
+```python
+>>> dg = kg.read_sklearn("iris")
 ```
 
 <a id="kangas.read_parquet"></a>

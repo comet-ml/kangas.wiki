@@ -117,16 +117,24 @@ Under development.
 #### add\_regions
 
 ```python
-def add_regions(label, *regions, score=None, **metadata)
+def add_regions(label=None,
+                *regions,
+                score=None,
+                layer_name="(uncategorized)",
+                id=None,
+                **metadata)
 ```
 
 Add polygon regions to an image.
 
 **Arguments**:
 
+- `layer_name` - (str) the layer for the label and regions
 - `label` - (str) the label for the regions
 - `regions` - list or tuples of at least 3 points
 - `score` - (optional, number) a score associated
+  with the region.
+- `id` - (optional, str) an id associated
   with the region.
   
 
@@ -134,7 +142,7 @@ Add polygon regions to an image.
 
 ```python
 >>> image = Image()
->>> image.add_regions("car", [(x1, y1), ...], [(x2, y2), ...])
+>>> image.add_regions("Predictions", "car", [(x1, y1), ...], [(x2, y2), ...])
 ```
 
 <a id="kangas.datatypes.image.Image.add_bounding_boxes"></a>
@@ -142,16 +150,24 @@ Add polygon regions to an image.
 #### add\_bounding\_boxes
 
 ```python
-def add_bounding_boxes(label, *boxes, score=None, **metadata)
+def add_bounding_boxes(label=None,
+                       *boxes,
+                       score=None,
+                       layer_name="(uncategorized)",
+                       id=None,
+                       **metadata)
 ```
 
 Add bounding boxes to an image.
 
 **Arguments**:
 
+- `layer_name` - (str) the layer for the label and bounding boxes
 - `label` - (str) the label for the regions
-- `boxes` - list or tuples of exactly 2 points (top-left, bottom-right)
-- `score` - (optional, number) a score associated
+- `boxes` - list or tuples of exactly 2 points (top-left, bottom-right),
+  or 4 ints (x, y, width, height)
+- `score` - (optional, number) a score associated with the region.
+- `id` - (optional, str) an id associated
   with the region.
   
 
@@ -160,8 +176,43 @@ Add bounding boxes to an image.
 ```python
 >>> image = Image()
 >>> box1 = [(x1, y1), (x2, y2)]
->>> box2 = [(x1, y1), (x2, y2)]
->>> image.add_bounding_boxes("Person", box1, box2, ...)
+>>> box2 = [x, y, width, height]
+>>> image.add_bounding_boxes("Truth", "Person", box1, box2, score=0.99)
+>>> image.add_bounding_boxes("Prediction", "Person", box1, score=0.4)
+```
+
+<a id="kangas.datatypes.image.Image.add_bounding_box"></a>
+
+#### add\_bounding\_box
+
+```python
+def add_bounding_box(label=None,
+                     box=None,
+                     score=None,
+                     layer_name="(uncategorized)",
+                     id=None,
+                     **metadata)
+```
+
+Add a bounding box to an image.
+
+**Arguments**:
+
+- `layer_name` - (str) the layer for the label and bounding boxes
+- `label` - (str) the label for the regions
+- `box` - exactly 2 points (top-left, bottom-right),
+  or 4 ints (x, y, width, height)
+- `score` - (optional, number) a score associated with the region.
+- `id` - (optional, str) an id associated
+  with the region.
+  
+
+**Example**:
+
+```python
+>>> image = Image()
+>>> box = [(x1, y1), (x2, y2)]
+>>> image.add_bounding_box("Truth", "Person", box, 0.56)
 ```
 
 <a id="kangas.datatypes.image.Image.add_mask"></a>
@@ -169,18 +220,34 @@ Add bounding boxes to an image.
 #### add\_mask
 
 ```python
-def add_mask(label, image, **metadata)
+def add_mask(label_map=None,
+             image=None,
+             score=None,
+             layer_name="(uncategorized)",
+             id=None,
+             **metadata)
 ```
 
 Add a mask to an image.
 
-Under development.
+**Arguments**:
+
+- `layer_name` - (str) the layer for the label
+- `label_map` - (str) the label for the regions
+- `image` - (Image) a DataGrid Image instance of the mask
+- `score` - (optional, number) a score associated with the region.
+- `id` - (optional, str) an id associated
+  with the region.
+  
+  Under development.
+  
 
 **Example**:
 
 ```python
 >>> image = Image()
->>> image.add_mask("attention", Image(MASK))
+>>> image.add_mask("Predictions", "attention", {0: "person"}, Image(MASK))
+>>> image.add_mask("Ground Truth", "attention", {0: "person"}, Image(MASK))
 ```
 
 <a id="kangas.datatypes.image.Image.add_annotations"></a>
@@ -188,7 +255,13 @@ Under development.
 #### add\_annotations
 
 ```python
-def add_annotations(text, anchor, *points, score=None, **metadata)
+def add_annotations(text=None,
+                    anchor=None,
+                    *points,
+                    score=None,
+                    layer_name="(uncategorized)",
+                    id=None,
+                    **metadata)
 ```
 
 Add an annotation to an image.
@@ -199,6 +272,6 @@ Under development.
 
 ```python
 >>> image = Image()
->>> image.add_annotations("Tumors", (50, 50), (100, 100), (200, 200), ...)
+>>> image.add_annotations("General", "Tumors", (50, 50), (100, 100), (200, 200), ...)
 ```
 
