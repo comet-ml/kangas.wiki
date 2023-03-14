@@ -1,6 +1,6 @@
 Before heading into DataGrid's UI, it might be useful to explore DataGrid's methods interactively for exploring data.
 
-## Data quick peak
+## Data quick peek
 
 See the first and last few rows of a DataGrid:
 
@@ -54,6 +54,12 @@ Of course, one can iterate over the DataGrid row by row. But you can also query 
 
 ```python
 data = dg.select("{'score'} < -0.5")
+```
+
+Or directly into a Pandas DataFrame:
+
+```python
+df = dg.select_dataframe("{'score'} < -0.5")
 ```
 
 For more information on filter syntax, see: https://github.com/comet-ml/kangas/wiki/Filter-Expressions
