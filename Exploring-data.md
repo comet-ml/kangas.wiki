@@ -67,3 +67,4 @@ For more information on filter syntax, see: https://github.com/comet-ml/kangas/w
 For more information:
 * [DataGrid.select()](https://github.com/comet-ml/kangas/wiki/DataGrid#select)
 * [DataGrid.select_count()](https://github.com/comet-ml/kangas/wiki/DataGrid#select_count)
+* [DataGrid.select_dataframe()](https://github.com/comet-ml/kangas/wiki/DataGrid#select_dataframe)
