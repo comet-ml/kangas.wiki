@@ -607,6 +607,32 @@ a list of strings.
 ['ID', 'Image', 'Score', 'Confidence', 'Filename']
 ```
 
+<a id="kangas.datatypes.datagrid.DataGrid.append_iou_columns"></a>
+
+#### append\_iou\_columns
+
+```python
+def append_iou_columns(image_column_name, layer1, layer2)
+```
+
+Add Intersection Over Union columns between two layers
+on an image column.
+
+<a id="kangas.datatypes.datagrid.DataGrid.append_iou_column"></a>
+
+#### append\_iou\_column
+
+```python
+def append_iou_column(image_column_name,
+                      layer1,
+                      layer2,
+                      label,
+                      new_column=None)
+```
+
+Add Intersection Over Union columns between two layers
+on an image column.
+
 <a id="kangas.datatypes.datagrid.DataGrid.append_pca_column"></a>
 
 #### append\_pca\_column
@@ -633,6 +659,29 @@ Append a PCA column given the name of a VECTOR column.
 ...     data=[[...], [...], ...]
 >>> dg.save()
 >>> dg.append_pca_column("vector column")
+```
+
+<a id="kangas.datatypes.datagrid.DataGrid.remove_columns"></a>
+
+#### remove\_columns
+
+```python
+def remove_columns(*column_names)
+```
+
+Delete columns from the saved DataGrid.
+
+**Arguments**:
+
+- `column_names` - list of column names to delete
+  
+
+**Example**:
+
+```python
+>>> dg = kg.DataGrid(columns=["a", "b"])
+>>> dg.save()
+>>> dg.remove_columns("a")
 ```
 
 <a id="kangas.datatypes.datagrid.DataGrid.append_column"></a>
