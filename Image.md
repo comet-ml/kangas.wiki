@@ -446,6 +446,7 @@ def add_mask_metric(label,
                     layer_name="(uncategorized)",
                     id=None,
                     column_first=False,
+                    colorlevels=64,
                     **metadata)
 ```
 
@@ -461,6 +462,8 @@ Add a metric mask to an image.
   column_first=True
 - `score` - (optional, number) a score associated with the mask
 - `colormap` - (optional, str) the name of the colormap to use
+- `colorlevels` - maximum number of colors; default of 64
+  means that there wil be 64 gradations of the colormap
 - `id` - (optional, str) an id associated with the mask
 - `column_first` - (optional, bool) normally, mask data is given
   in row-first order (mask[row][col]). Use this flag to indicate
