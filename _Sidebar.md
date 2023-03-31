@@ -8,6 +8,7 @@
     * [Exploring data] - exploration and analysis
     * [Examples] - scripts and notebooks
   * [Kangas Command-Line Interface][Kangas CLI]
+    * [Integrations][Integrations] - with huggingface and comet
   * Kangas Python API
     * [kangas][kangas] - top-level functions
     * [DataGrid][datagrid] - DataGrid methods
@@ -35,3 +36,4 @@
 [security]: https://github.com/comet-ml/kangas/wiki/Security
 [development]: https://github.com/comet-ml/kangas/wiki/Development
 [roadmap]: https://github.com/comet-ml/kangas/wiki/Roadmap
+[Integrations]: https://github.com/comet-ml/kangas/wiki/Kangas-CLI#kangas-importexport
