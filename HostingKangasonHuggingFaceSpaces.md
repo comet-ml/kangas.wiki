@@ -38,8 +38,10 @@ If you will be saving binary data (such as a datagrid) you'll need lfs.
 
 See: https://git-lfs.com/
 
-On Ubuntu: sudo apt install git-lfs
-
+On Ubuntu: 
+```
+sudo apt install git-lfs
+```
 Finally, let git know that you'll be using lfs:
 
 ```
