@@ -1,4 +1,4 @@
-﻿# Hosting Kangas on HuggingFace Spaces
+# Hosting Kangas on HuggingFace Spaces
 
 What are HuggingFace's Spaces?
 
@@ -11,6 +11,11 @@ streamlit and build your own pipeline.
 For the first, you run kangas directly. See instructions below.
 
 To run with a framework like streamlit or gradio, you'll need an additional component (nginx).
+
+Here are examples of the two styles of Kangas hosting:
+
+1. https://huggingface.co/spaces/comet-team/kangas-datagrid
+2. https://huggingface.co/spaces/CalebCometML/kangas-demo
 
 But first, you'll need to setup your Space.
 
