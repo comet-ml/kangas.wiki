@@ -90,8 +90,9 @@ Finally, add the datagrids to git:
    3. git push
 
 
-Back at huggingface.co, you should see your app is "Building". Once finished, under "App" you can select a datagrid and see:
+Back at huggingface.co, you should see your app is "Building". Once finished, under "App" you can select a datagrid and see it running, like:
 
+https://huggingface.co/spaces/comet-team/kangas-datagrid
   
 ## Running Kangas with Streamlit
 
