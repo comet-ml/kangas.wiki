@@ -97,6 +97,7 @@ def show(filter=None,
          width="100%",
          protocol="http",
          hide_selector=None,
+         cli_kwargs=None,
          **kwargs)
 ```
 
@@ -112,6 +113,9 @@ Open DataGrid in an IFrame in the jupyter environment or browser.
   from the server (may not be visible in a notebook)
 - `height` - (optional, str) the height of iframe in px or percentage
 - `width` - (optional, str) the width of iframe in px or percentage
+- `cli_kwargs` - (dict) a dictionary with keys the names
+  of the kangas server flags, and values the setting value
+  (such as: `{"backend-port": 8000}`)
 - `kwargs` - additional URL parameters to pass to server
   
 
@@ -124,7 +128,8 @@ Open DataGrid in an IFrame in the jupyter environment or browser.
 >>> # append data to DataGrid
 >>> dg.show()
 >>> dg.show("{'Column Name'} == 'category three'")
->>> dg.show("{'Column Name'} == 'category three'", group="Another Column Name")
+>>> dg.show("{'Column Name'} == 'category three'",
+...     group="Another Column Name")
 ```
 
 <a id="kangas.datatypes.datagrid.DataGrid.set_columns"></a>
@@ -632,34 +637,6 @@ def append_iou_column(image_column_name,
 
 Add Intersection Over Union columns between two layers
 on an image column.
-
-<a id="kangas.datatypes.datagrid.DataGrid.append_pca_column"></a>
-
-#### append\_pca\_column
-
-```python
-def append_pca_column(*columns, new_column=None, scale=True, **kwargs)
-```
-
-Append a PCA column given the name of a VECTOR column.
-
-**Arguments**:
-
-- `columns` - (str) the name(s) of FLOAT or VECTOR column(s)
-- `new_column` - (str, optional) the new column name
-  
-
-**Notes**:
-
-  You must save the DataGrid before adding a PCA column.
-  
-```python
->>> dg = kg.DataGrid(
-...     columns=["vector column"],
-...     data=[[...], [...], ...]
->>> dg.save()
->>> dg.append_pca_column("vector column")
-```
 
 <a id="kangas.datatypes.datagrid.DataGrid.remove_columns"></a>
 

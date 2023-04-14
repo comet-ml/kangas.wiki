@@ -28,7 +28,8 @@ def launch(host=None,
            port=4000,
            debug=None,
            protocol="http",
-           hide_selector=None)
+           hide_selector=None,
+           **cli_kwargs)
 ```
 
 Launch the Kangas servers.
@@ -68,6 +69,7 @@ def show(datagrid=None,
          width="100%",
          protocol="http",
          hide_selector=False,
+         cli_kwargs=None,
          **kwargs)
 ```
 
@@ -89,6 +91,9 @@ in an IFrame or browser.
   iframe shown in the Jupyter notebook.
 - `width` - (str) the width (in "px" pixels or "%" percentages) of the
   iframe shown in the Jupyter notebook.
+- `cli_kwargs` - (dict) a dictionary with keys the names
+  of the kangas server flags, and values the setting value
+  (such as: `{"backend-port": 8000}`)
 - `kwargs` - additional URL parameters to pass to server
   
 
@@ -99,7 +104,8 @@ in an IFrame or browser.
 >>> import kangas
 >>> kangas.show("./example.datagrid")
 >>> kangas.show("./example.datagrid", "{'Column Name'} < 0.5")
->>> kangas.show("./example.datagrid", "{'Column Name'} < 0.5", group="Another Column Name")
+>>> kangas.show("./example.datagrid", "{'Column Name'} < 0.5",
+...     group="Another Column Name")
 ```
 
 <a id="kangas.read_sklearn"></a>
