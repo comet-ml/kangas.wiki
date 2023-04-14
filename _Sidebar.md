@@ -13,6 +13,7 @@
     * [kangas][kangas] - top-level functions
     * [DataGrid][datagrid] - DataGrid methods
     * [Image][image] - Image methods
+    * [Embedding][embedding] - Embedding methods
   * User Interface
     * [Filter expressions][filter] - filter syntax
   * [FAQ][FAQ] - Frequently Asked Questions
@@ -24,6 +25,7 @@
 [home]: https://github.com/comet-ml/kangas/wiki/Home
 [datagrid]: https://github.com/comet-ml/kangas/wiki/DataGrid
 [image]: https://github.com/comet-ml/kangas/wiki/Image
+[embedding]: https://github.com/comet-ml/kangas/wiki/Embedding
 [kangas]: https://github.com/comet-ml/kangas/wiki/kangas
 [filter]: https://github.com/comet-ml/kangas/wiki/Filter-Expressions
 [Reading data]: https://github.com/comet-ml/kangas/wiki/Reading-data
