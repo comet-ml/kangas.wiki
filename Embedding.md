@@ -58,3 +58,13 @@ Create an embedding vector.
 >>> dg.save("embeddings.datagrid")
 ```
 
+<a id="kangas.datatypes.embedding.Embedding.log_and_serialize"></a>
+
+#### log\_and\_serialize
+
+```python
+def log_and_serialize(datagrid, row_id)
+```
+
+Override to save row_id.
+
