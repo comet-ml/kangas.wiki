@@ -11,9 +11,10 @@
     * [Integrations][Integrations] - with huggingface and comet
   * Kangas Python API
     * [kangas][kangas] - top-level functions
-    * [DataGrid][datagrid] - DataGrid methods
-    * [Image][image] - Image methods
-    * [Embedding][embedding] - Embedding methods
+    * [DataGrid][datagrid] - DataGrid object and methods
+    * [Image][image] - Image object and methods
+    * [Embedding][embedding] - Embedding object and methods
+    * [Tensor][tensor] - Tensor object and methods
   * User Interface
     * [Filter expressions][filter] - filter syntax
   * [FAQ][FAQ] - Frequently Asked Questions
@@ -26,6 +27,7 @@
 [datagrid]: https://github.com/comet-ml/kangas/wiki/DataGrid
 [image]: https://github.com/comet-ml/kangas/wiki/Image
 [embedding]: https://github.com/comet-ml/kangas/wiki/Embedding
+[tensor]: https://github.com/comet-ml/kangas/wiki/Tensor
 [kangas]: https://github.com/comet-ml/kangas/wiki/kangas
 [filter]: https://github.com/comet-ml/kangas/wiki/Filter-Expressions
 [Reading data]: https://github.com/comet-ml/kangas/wiki/Reading-data
