@@ -97,6 +97,7 @@ def show(filter=None,
          width="100%",
          protocol="http",
          hide_selector=None,
+         use_ngrok=False,
          cli_kwargs=None,
          **kwargs)
 ```
@@ -113,6 +114,7 @@ Open DataGrid in an IFrame in the jupyter environment or browser.
   from the server (may not be visible in a notebook)
 - `height` - (optional, str) the height of iframe in px or percentage
 - `width` - (optional, str) the width of iframe in px or percentage
+- `use_ngrok` - (optional, bool) force using ngrok as a proxy
 - `cli_kwargs` - (dict) a dictionary with keys the names
   of the kangas server flags, and values the setting value
   (such as: `{"backend-port": 8000}`)
@@ -638,6 +640,27 @@ def append_iou_column(image_column_name,
 Add Intersection Over Union columns between two layers
 on an image column.
 
+<a id="kangas.datatypes.datagrid.DataGrid.remove_unused_assets"></a>
+
+#### remove\_unused\_assets
+
+```python
+def remove_unused_assets()
+```
+
+Remove any assets that don't have a reference to them
+from the datagrid table.
+
+<a id="kangas.datatypes.datagrid.DataGrid.remove_rows"></a>
+
+#### remove\_rows
+
+```python
+def remove_rows(*row_ids)
+```
+
+Remove specific rows, and any associated assets.
+
 <a id="kangas.datatypes.datagrid.DataGrid.remove_columns"></a>
 
 #### remove\_columns
@@ -969,6 +992,20 @@ Set the about page for this DataGrid.
 **Arguments**:
 
 - `markdown` - (str) the text of the markdown About text
+
+<a id="kangas.datatypes.datagrid.DataGrid.set_about_from_script"></a>
+
+#### set\_about\_from\_script
+
+```python
+def set_about_from_script(filename)
+```
+
+Set the about page for this DataGrid.
+
+**Arguments**:
+
+- `filename` - (str) the file that created the DataGrid
 
 <a id="kangas.datatypes.datagrid.DataGrid.get_about"></a>
 

@@ -2,23 +2,6 @@
 
 # kangas
 
-<a id="kangas.terminate"></a>
-
-#### terminate
-
-```python
-def terminate()
-```
-
-Terminate the Kangas servers.
-
-Note: this should never be needed.
-
-```python
->>> import kangas
->>> kangas.terminate()
-```
-
 <a id="kangas.launch"></a>
 
 #### launch
@@ -69,6 +52,7 @@ def show(datagrid=None,
          width="100%",
          protocol="http",
          hide_selector=False,
+         use_ngrok=False,
          cli_kwargs=None,
          **kwargs)
 ```
@@ -91,6 +75,7 @@ in an IFrame or browser.
   iframe shown in the Jupyter notebook.
 - `width` - (str) the width (in "px" pixels or "%" percentages) of the
   iframe shown in the Jupyter notebook.
+- `use_ngrok` - (optional, bool) force using ngrok as a proxy
 - `cli_kwargs` - (dict) a dictionary with keys the names
   of the kangas server flags, and values the setting value
   (such as: `{"backend-port": 8000}`)
