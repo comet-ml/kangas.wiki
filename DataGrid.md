@@ -651,6 +651,31 @@ def remove_unused_assets()
 Remove any assets that don't have a reference to them
 from the datagrid table.
 
+<a id="kangas.datatypes.datagrid.DataGrid.remove_select"></a>
+
+#### remove\_select
+
+```python
+def remove_select(where,
+                  computed_columns=None,
+                  limit=None,
+                  offset=0,
+                  debug=False)
+```
+
+Remove items by filter
+
+**Arguments**:
+
+- `where` - (optional, str) a Python expression where column names are
+  written as {"Column Name"}.
+- `limit` - (optional, int) select at most this value
+- `offset` - (optional, int) start selection at this offset
+- `computed_columns` - (optional, dict) a dictionary with the keys
+  being the column name, and value is a string describing the
+  expression of the column. Uses same syntax and semantics
+  as the filter query expressions.
+
 <a id="kangas.datatypes.datagrid.DataGrid.remove_rows"></a>
 
 #### remove\_rows
@@ -882,7 +907,8 @@ def select_dataframe(where="1",
                      sort_desc=False,
                      computed_columns=None,
                      limit=None,
-                     offset=0)
+                     offset=0,
+                     select_columns=None)
 ```
 
 Perform a selection on the database, including possibly a
@@ -892,6 +918,8 @@ query, and returning rows in various sort orderings.
 
 - `where` - (optional, str) a Python expression where column names are
   written as {"Column Name"}.
+- `select_columns` - (list of str, optional) list of column names to
+  select
 - `sort_by` - (optional, str) name of column to sort on
 - `sort_desc` - (optional, bool) sort descending?
 - `limit` - (optional, int) select at most this value
@@ -921,7 +949,8 @@ def select(where="1",
            computed_columns=None,
            limit=None,
            offset=0,
-           debug=False)
+           debug=False,
+           select_columns=None)
 ```
 
 Perform a selection on the database, including possibly a
@@ -931,6 +960,8 @@ query, and returning rows in various sort orderings.
 
 - `where` - (optional, str) a Python expression where column names are
   written as {"Column Name"}.
+- `select_columns` - (optional, list of str) a list of column names to
+  select
 - `sort_by` - (optional, str) name of column to sort on
 - `sort_desc` - (optional, bool) sort descending?
 - `limit` - (optional, int) select at most this value

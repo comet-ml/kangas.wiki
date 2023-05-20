@@ -26,7 +26,9 @@ def __init__(embedding=None,
              file_name=None,
              metadata=None,
              source=None,
-             unserialize=False)
+             unserialize=False,
+             dimensions=PROJECTION_DIMENSIONS,
+             **kwargs)
 ```
 
 Create an embedding vector.
@@ -44,6 +46,8 @@ Create an embedding vector.
 - `include` - (bool) whether to include this vector when determining the
   projection. Useful if you want to see one part of the datagrid in
   the project of another.
+- `dimensions` - (int) maximum number of dimensions
+- `kwargs` - (dict) optional keyword arguments for projection algorithm
   
 
 **Example**:
