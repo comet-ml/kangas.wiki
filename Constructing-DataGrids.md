@@ -142,6 +142,10 @@ For additional information see:
 * [DataGrid.extend()](https://github.com/comet-ml/kangas/wiki/DataGrid#extend)
 * [DataGrid.pop()](https://github.com/comet-ml/kangas/wiki/DataGrid#pop)
 
+## Visualizing updates
+
+As you edit your data, Kangas will automatically update any running visualizations. The Kangas UI polls the the Kangas server every few seconds to monitor for updates to the underlying DataGrid, meaning you can edit your DataGrid and visualize your changes in real-time without relaunching the Kangas server.
+
 ## Full Example 
 
 Check out the [MNIST Classification Example](https://github.com/comet-ml/kangas/blob/main/examples/mnist_script.py) to see a full code example!
