@@ -4,7 +4,9 @@ What are HuggingFace's Spaces?
 
 > [Hugging Face Spaces](https://huggingface.co/spaces) offer a simple way to host ML demo apps directly on your profile or your organization’s profile. This allows you to create your ML portfolio, showcase your projects at conferences or to stakeholders, and work collaboratively with other people in the ML ecosystem.
 
-This set of instructions allow you to host a Kangas DataGrid with
+You can deploy a hosted Kangas instance prepopulated with your DataGrid by calling `dg.deploy_to_huggingface()`, but in this guide, we'll cover the process for manually deploying. 
+
+This set of instructions will show you how to host a Kangas DataGrid with
 either a pre-loaded DataGrid, or dynamically download one using
 streamlit and build your own pipeline.
 
