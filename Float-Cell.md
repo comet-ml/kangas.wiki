@@ -1,5 +1,3 @@
-# Float Cell
-
 A cell with a float value type will display the floating point number when ungrouped. Floating point values are automatically color-coded by Kangas, relative to the column's range.
 
 ## Grid view
