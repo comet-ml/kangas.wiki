@@ -17,6 +17,13 @@
     * [Tensor][tensor] - Tensor object and methods
   * User Interface
     * [Filter expressions][filter] - filter syntax
+    * Cell Types
+      * [Text][text-cell]
+      * [Integer][integer-cell]
+      * [Float][float-cell]
+      * [Image][image-cell]
+      * [Embedding][embedding-cell]
+      * [Boolean][boolean-cell]
   * [FAQ][FAQ] - Frequently Asked Questions
   * Under the Hood
     * [Security][security] - issues related to security
@@ -41,3 +48,9 @@
 [development]: https://github.com/comet-ml/kangas/wiki/Development
 [roadmap]: https://github.com/comet-ml/kangas/wiki/Roadmap
 [Integrations]: https://github.com/comet-ml/kangas/wiki/Kangas-CLI#kangas-importexport
+[text-cell]: https://github.com/comet-ml/kangas/wiki/Text-Cell
+[image-cell]: https://github.com/comet-ml/kangas/wiki/Image-Cell
+[embedding-cell]: https://github.com/comet-ml/kangas/wiki/Embedding-Cell
+[integer-cell]: https://github.com/comet-ml/kangas/wiki/Integer-Cell
+[boolean-cell]: https://github.com/comet-ml/kangas/wiki/Boolean-Cell
+[float-cell]: https://github.com/comet-ml/kangas/wiki/Float-Cell
