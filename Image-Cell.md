@@ -1,5 +1,3 @@
-# Image Cell
-
 A cell with an image value type will display the image when ungrouped. In grid view, a thumbnail of the image will be displayed. When expanded, the full image will be rendered. If the image was logged to Kangas with annotations, these will automatically be processed and rendered in the expanded view.
 
 ## Grid view
