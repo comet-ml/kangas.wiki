@@ -6,7 +6,7 @@ A cell with an image value type will display the image when ungrouped. In grid v
 
 ## Expanded View
 
-![image](https://github.com/comet-ml/kangas/assets/42076840/7c0c26f3-2c4c-4b62-ae20-8e3396deb968)
+![image](https://github.com/comet-ml/kangas/assets/42076840/e1eff91e-4c77-44a3-8d50-c72e4155f08b)
 
 ## Grouped View
 
@@ -16,5 +16,4 @@ When grouped, image cells render the group of images in a gallery view. In the g
 
 When expanded, the full annotated images are viewable in a scrollable gallery. Transformations and annotations can also be manipulated across the entire group.
 
-![image](https://github.com/comet-ml/kangas/assets/42076840/559835c8-2ad8-4247-9051-213593fb68a2)
-
+![image](https://github.com/comet-ml/kangas/assets/42076840/b49dac4c-8650-4075-b2c1-1abfffac24bf)
