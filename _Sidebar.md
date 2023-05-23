@@ -18,12 +18,16 @@
   * User Interface
     * [Filter expressions][filter] - filter syntax
     * Cell Types
-      * [Text][text-cell]
-      * [Integer][integer-cell]
+      * [Boolean][boolean-cell]
+      * [Datetime][datetime-cell]
+      * [Embedding][embedding-cell]
       * [Float][float-cell]
       * [Image][image-cell]
-      * [Embedding][embedding-cell]
-      * [Boolean][boolean-cell]
+      * [Integer][integer-cell]
+      * [JSON][json-cell]
+      * [Tensor][tensor-cell]
+      * [Text][text-cell]
+      * [Vector][vector-cell]
   * [FAQ][FAQ] - Frequently Asked Questions
   * Under the Hood
     * [Security][security] - issues related to security
@@ -54,3 +58,7 @@
 [integer-cell]: https://github.com/comet-ml/kangas/wiki/Integer-Cell
 [boolean-cell]: https://github.com/comet-ml/kangas/wiki/Boolean-Cell
 [float-cell]: https://github.com/comet-ml/kangas/wiki/Float-Cell
+[tensor-cell]: https://github.com/comet-ml/kangas/wiki/Tensor-Cell
+[vector-cell]: https://github.com/comet-ml/kangas/wiki/Vector-Cell
+[JSON-cell]: https://github.com/comet-ml/kangas/wiki/JSON-Cell
+[datetime-cell]: https://github.com/comet-ml/kangas/wiki/Datetime-Cell
