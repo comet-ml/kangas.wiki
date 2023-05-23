@@ -10,7 +10,7 @@ A cell with a text value type will display the raw text when ungrouped.
 
 ## Grouped View
 
-When grouped, text cells display either a histogram or an explicit description of the data, depending on the size of the grouped dataset:
+When grouped, text cells display either a category chart or an explicit description of the data, depending on the size of the grouped dataset:
 
 ![image](https://github.com/comet-ml/kangas/assets/42076840/dfae0007-f7ba-4288-a96c-1c70572b384a)
 
