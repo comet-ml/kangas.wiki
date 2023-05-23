@@ -28,6 +28,7 @@ def __init__(embedding=None,
              source=None,
              unserialize=False,
              dimensions=PROJECTION_DIMENSIONS,
+             scale=False,
              **kwargs)
 ```
 
@@ -48,6 +49,7 @@ Create an embedding vector.
   the project of another.
 - `dimensions` - (int) maximum number of dimensions
 - `kwargs` - (dict) optional keyword arguments for projection algorithm
+- `scale` - (bool) boolean indicating whether each column should be normalized
   
 
 **Example**:
