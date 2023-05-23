@@ -10,7 +10,7 @@ A cell with an integer value type will display the integer when ungrouped.
 
 ## Grouped View
 
-When grouped, integer cells display a category chart or a description of the data, depending on the number of unique integers:
+When grouped, integer cells display a category chart when there are 20 or fewer unique integers. Otherwise, the cell displays a description of the data:
 
 ![image](https://github.com/comet-ml/kangas/assets/42076840/67b3b2d1-98b6-4d60-aba4-fc8952a0e978)
 
