@@ -8,13 +8,13 @@
     * [Exploring data] - exploration and analysis
     * [Examples] - scripts and notebooks
   * [Kangas Command-Line Interface][Kangas CLI]
-    * [Integrations][Integrations] - with huggingface and comet
   * Kangas Python API
     * [kangas][kangas] - top-level functions
     * [DataGrid][datagrid] - DataGrid object and methods
     * [Image][image] - Image object and methods
     * [Embedding][embedding] - Embedding object and methods
     * [Tensor][tensor] - Tensor object and methods
+  * [Integrations][Integrations] - with Hugging Face and Comet
   * User Interface
     * [Filter expressions][filter] - filter syntax
     * Cell Types
@@ -47,7 +47,7 @@
 [security]: https://github.com/comet-ml/kangas/wiki/Security
 [development]: https://github.com/comet-ml/kangas/wiki/Development
 [roadmap]: https://github.com/comet-ml/kangas/wiki/Roadmap
-[Integrations]: https://github.com/comet-ml/kangas/wiki/Kangas-CLI#kangas-importexport
+[Integrations]: https://github.com/comet-ml/kangas/wiki/Integrations
 [text-cell]: https://github.com/comet-ml/kangas/wiki/Text-Cell
 [image-cell]: https://github.com/comet-ml/kangas/wiki/Image-Cell
 [embedding-cell]: https://github.com/comet-ml/kangas/wiki/Embedding-Cell
