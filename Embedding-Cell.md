@@ -1,7 +1,7 @@
 The Kangas UI will render an Embedding Cell when processing a cell with an embedding datatype. For more on the Kangas embedding datatype, see here: https://github.com/comet-ml/kangas/wiki/Embedding
 
 
-A cell with an embedding value type will display a chart of the embedding projected according to its projection algorithm. Kangas currently supports PCA and t-SNE.
+A cell with an embedding value type will display a chart of the embedding projected according to its projection algorithm. Kangas currently supports PCA, t-SNE, and UMAP.
 
 ## Grid view
 
