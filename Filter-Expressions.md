@@ -1,22 +1,23 @@
 DataGrid filter expressions use Python syntax for selecting matching
-rows. To use the value of a column in the expression, enclosing the
-column name like `{"Column Name"}`. Some examples:
+rows. To use the value of a column in the expression, just use the
+name of the column like this `score`, or if it has a space in it, like
+this `column__1`. Some examples:
 
 To select all of the rows that have a fitness score less than 0.1,
 given that you have a column named "Fitness":
 
 ```python
-{"fitness"} < 0.1
+fitness < 0.1
 ```
 
 Note that the column name is case-insensitive (i.e., you can use any
-case of letters inside quotes). Column values can be used any where in
+case of letters). Column values can be used any where in
 the filter expression. For example, if you wanted to select all of the
 rows where column "Score 1" was greater than or equal to "Score 2",
 you would write:
 
 ```python
-{"score 1"} >= {"score 2"}
+score__1 >= score__2
 ```
 
 You can use any of Python's operators, including:
@@ -41,14 +42,16 @@ You can use any of Python's operators, including:
 Also you can use Python's comparison operator chaining. That is, any of the above operators can be used in a shorthand way as follows:
 
 ```python
-{"column a"} < {"column b"} < {"column c"}
+column_a < column_b < column_c
 ```
 
 which is shorthand for:
 
 ```python
-{"column a"} < {"column b"} and {"column b"} < {"column c"}
+column_a < column_b and column_b < column c
 ```
+
+Note: the single underscore matches a literal underscore, where a double underscore matches a space, in the column name.
 
 Use `is None` and `is not None` for selecting rows that have null values. Otherwise,
 null values are ignored in most other uses.
@@ -57,7 +60,7 @@ You can combine comparisons using Python's `and` and `or` (use parentheses to fo
 evaluation order different from Python's defaults):
 
 ```python
-(({"loss"} - {"base line"}) < 0.5) or ({"loss"} > 0.95)
+((loss - base__line) < 0.5) or (loss > 0.95)
 ```
 
 JSON attribute access
@@ -67,22 +70,22 @@ For JSON and metdata columns, you can use the dot
 operator to access values:
 
 ```python
-{"Image"}.extension == "jpg"
+Image.extension == "jpg"
 ```
 
 or nested values:
 
 ```python
-{"Image"}.labels.dog > 2
+Image.labels.dog > 2
 ```
 The dotted-name path following a column of JSON data deviates from Python semantics. In addition, the path can only be use for nested dictionaries. If the JSON has a list, then you will not be able to use the dotted-name syntax. However, you can use Python's list comprehension, like these examples:
 
-1. `any([x["label"] == 'dog' for x in {"Image"}.overlays])` - images with dogs
-2. `all([x["label"] == 'person' for x in {"Image"}.overlays])` - images with only people (no other labels)
-3. `any([x["label"] in ["car", "bicycle"] for x in {"Image"}.overlays])` - images with cars or bicycles
-4. `any([x["label"] == "cat" or x["label"] == "dog" for x in {"Image"}.overlays])` - images with dogs or cats
-5. `any([x["label"] == "cat" for x in {"Image"}.overlays]) and any([x["label"] == "dog" for x in {"Image"}.overlays])` - images with dogs and cats
-6. `any([x["score"] > 0.999 for x in {"Image"}.overlays])` - images with an annotation score greater than 0.999
+1. `any([x["label"] == 'dog' for x in Image.overlays])` - images with dogs
+2. `all([x["label"] == 'person' for x in Image.overlays])` - images with only people (no other labels)
+3. `any([x["label"] in ["car", "bicycle"] for x in Image.overlays])` - images with cars or bicycles
+4. `any([x["label"] == "cat" or x["label"] == "dog" for x in Image.overlays])` - images with dogs or cats
+5. `any([x["label"] == "cat" for x in Image.overlays]) and any([x["label"] == "dog" for x in Image.overlays])` - images with dogs and cats
+6. `any([x["score"] > 0.999 for x in Image.overlays])` - images with an annotation score greater than 0.999
 
 List comprehension also deviates slightly from standard Python semantics:
 
@@ -102,15 +105,15 @@ Python String and JSON methods
 
 These are mostly used with column values:
 
-* `STRING in {"Column Name"}`
-* `{"Column Name"}.endswith(STRING)`
-* `{"Column Name"}.startswith(STRING)`
-* `{"Column Name"}.strip()`
-* `{"Column Name"}.lstrip()`
-* `{"Column Name"}.rstrip()`
-* `{"Column Name"}.upper()`
-* `{"Column Name"}.lower()`
-* `{"Column Name"}.split(DELIM[, MAXSPLITS])`
+* `STRING in Column__Name`
+* `Column__Name.endswith(STRING)`
+* `Column__Name.startswith(STRING)`
+* `Column__Name.strip()`
+* `Column__Name.lstrip()`
+* `Column__Name.rstrip()`
+* `Column__Name.upper()`
+* `Column__Name.lower()`
+* `Column__Name.split(DELIM[, MAXSPLITS])`
 
 
 Python if/else expression
@@ -120,7 +123,7 @@ You can use Python's if/else expression to return one
 value or another.
 
 ```python
-("low" if {"loss"} < 0.5 else "high") == "low"
+("low" if loss < 0.5 else "high") == "low"
 ```
 
 Python Builtin Functions
@@ -141,20 +144,20 @@ You can use the following aggregate functions. Note that these
 are more expensive to compute, as they require computing on all
 rows.
 
-* `AVG({"Column Name"})`
-* `MAX({"Column Name"})`
-* `MIN({"Column Name"})`
-* `SUM({"Column Name"})`
-* `TOTAL({"Column Name"})`
-* `COUNT({"Column Name"})`
-* `STDEV({"Column Name"})`
+* `AVG(Column__Name)`
+* `MAX(Column__Name)`
+* `MIN(Column__Name)`
+* `SUM(Column__Name)`
+* `TOTAL(Column__Name)`
+* `COUNT(Column__Name)`
+* `STDEV(Column__Name)`
 
 Examples:
 
 Find all rows that have a loss value less than the average:
 
 ```python
-{"loss"} < AVG({"loss"})
+loss < AVG(loss)
 ```
 
 Python Library Functions and Values
